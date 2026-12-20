@@ -70,6 +70,8 @@ npm test
 |---|---|
 | `index.html` | The whole website preview |
 | `tests/smoke.js` | Automated checks of pages and main buttons |
+| `docs/deploy-vps.md` | **Upload the website to your VPS**: domain, nginx, https, and one-command updates with undo |
+| `deploy/` | Ready-made web server config (`nginx-athervin.conf`) and update script (`update.sh`) used by that guide |
 | `docs/go-live-hostinger.md` | Full steps to go live on Hostinger (hPanel): VPS in India, email, payment gateway, SMS (DLT), WhatsApp, testing |
 | `docs/go-live-aws.md` | The same steps for AWS Mumbai, as an alternative |
 
