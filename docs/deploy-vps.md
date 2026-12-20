@@ -4,7 +4,7 @@ These steps put the current website (`index.html`) live on your own VPS at your 
 
 **Before you start: this is the preview.** Login, payments and expert queries are simulated, and the firm details are samples. The site shows a "Preview with sample data" bar at the top. Put it on a **test address first**, such as `staging.athervin.com`. Use the main domain only once the real backend and real firm details are in (see `go-live-hostinger.md`).
 
-Throughout, replace **athervin.com** with your real domain and **203.0.113.10** with your VPS IP address.
+Your domain, **athervin.com**, is already filled in everywhere. Replace only **203.0.113.10** with your VPS IP address.
 
 ---
 
@@ -110,27 +110,30 @@ The repository is kept in `/opt/athervin`. Only the website file is copied to `/
 
 ## Step 7: Set up the web server for your domain
 
-```bash
-cp /opt/athervin/deploy/nginx-athervin.conf /etc/nginx/sites-available/athervin
-nano /etc/nginx/sites-available/athervin
-```
+Both configs are ready, with your domain filled in. Nothing needs editing.
 
-In the editor, change the `server_name` line to your address:
-- For the test site: `server_name staging.athervin.com;`
-- For the main site: `server_name athervin.com www.athervin.com;`
-
-Save with **Ctrl+O**, then **Enter**, and exit with **Ctrl+X**. Then turn the site on:
+**Now: the test address, staging.athervin.com**
 
 ```bash
-ln -s /etc/nginx/sites-available/athervin /etc/nginx/sites-enabled/athervin
+cp /opt/athervin/deploy/nginx-athervin-staging.conf /etc/nginx/sites-available/athervin-staging
+ln -s /etc/nginx/sites-available/athervin-staging /etc/nginx/sites-enabled/athervin-staging
 rm -f /etc/nginx/sites-enabled/default
 nginx -t
 systemctl reload nginx
 ```
 
-`nginx -t` must say **syntax is ok** and **test is successful**. If it doesn't, re-check the `server_name` line.
+**Later, when going live: athervin.com and www.athervin.com**
 
-Open `http://staging.athervin.com` (or your domain) in a browser. You should see the website.
+```bash
+cp /opt/athervin/deploy/nginx-athervin.conf /etc/nginx/sites-available/athervin
+ln -s /etc/nginx/sites-available/athervin /etc/nginx/sites-enabled/athervin
+nginx -t
+systemctl reload nginx
+```
+
+`nginx -t` must say **syntax is ok** and **test is successful**.
+
+Open `http://staging.athervin.com` (or `http://athervin.com` once live) in a browser. You should see the website.
 
 ---
 
@@ -208,6 +211,7 @@ dpkg-reconfigure -plow unattended-upgrades
 | Browser can't find the site | DNS: in hPanel the A record points to the VPS IP. Wait longer after a change. Check with `ping staging.athervin.com` |
 | "Welcome to nginx" page | The default site is still on: `rm -f /etc/nginx/sites-enabled/default && systemctl reload nginx` |
 | `git clone` says permission denied | The deploy key wasn't added to **this** repository on GitHub, or the `Host github-athervin` lines are missing in `/root/.ssh/config` |
+| `nginx -t` says "conflicting server name" | The same address is set up twice. List the sites with `ls /etc/nginx/sites-enabled` and keep one file per address |
 | certbot fails | The domain must already open over http (step 7), and ports 80 and 443 must be allowed in both firewalls |
 | Site loads but looks old | Run `/opt/athervin/deploy/update.sh`, then refresh the browser with Ctrl+F5 |
 
