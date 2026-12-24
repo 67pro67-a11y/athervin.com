@@ -1,0 +1,21 @@
+[Unit]
+Description=Athervin website
+After=network.target postgresql.service
+
+[Service]
+User=athervin
+Group=athervin
+WorkingDirectory=/opt/athervin/server
+EnvironmentFile=/etc/athervin.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/athervin-venv/bin/gunicorn athervin.wsgi --bind 127.0.0.1:8001 --workers 3 --timeout 60
+Restart=always
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/athervin
+
+[Install]
+WantedBy=multi-user.target

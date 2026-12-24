@@ -1,5 +1,7 @@
 # Athervin website: full steps to go live on Hostinger (hPanel)
 
+> **Stage 1 is built.** To install it, follow [install-live.md](install-live.md). This page is the full plan, including payment, SMS and WhatsApp.
+
 What this guide covers: turning the preview into a working website on **Hostinger**, managed from **hPanel**, where every button works:
 - Login sends real one-time codes.
 - "Ask a question" and "Talk to an expert" reach the right expert.

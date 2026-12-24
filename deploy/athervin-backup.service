@@ -1,0 +1,6 @@
+[Unit]
+Description=Athervin daily backup
+
+[Service]
+Type=oneshot
+ExecStart=/opt/athervin/deploy/backup.sh

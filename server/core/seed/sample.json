@@ -1,0 +1,939 @@
+{
+ "CL": [
+  {
+   "c": "SAF",
+   "n": "Sharda Agro Foods Pvt Ltd",
+   "e": "Private limited",
+   "pan": "AAKCS4821M",
+   "st": "27",
+   "id": "U15400MH2019PTC312345",
+   "p": "AR",
+   "m": "VI",
+   "gst": "27AAKCS4821M1ZW",
+   "addr": "Plot 14, MIDC Chakan, Pune 410501",
+   "email": "accounts@shardaagro.example",
+   "ph": "9820012345",
+   "pos": "27"
+  },
+  {
+   "c": "KVT",
+   "n": "Kaveri Textiles LLP",
+   "e": "LLP",
+   "pan": "AAPFK7310Q",
+   "st": "29",
+   "id": "AAQ-4521",
+   "p": "AR",
+   "m": "VI",
+   "gst": "29AAPFK7310Q1ZJ",
+   "addr": "22, 3rd Cross, Peenya Industrial Area, Bengaluru 560058",
+   "email": "finance@kaveritextiles.example",
+   "ph": "9845011223",
+   "pos": "29"
+  },
+  {
+   "c": "NHH",
+   "n": "Nandi Hills Hospitality Pvt Ltd",
+   "e": "Private limited",
+   "pan": "AAHCN2290B",
+   "st": "29",
+   "id": "U55101KA2021PTC145872",
+   "p": "AR",
+   "m": "NK",
+   "gst": "29AAHCN2290B1ZK",
+   "addr": "Nandi Hills Road, Chikkaballapur 562103",
+   "email": "accounts@nandihills.example",
+   "ph": "9900123456",
+   "pos": "29"
+  },
+  {
+   "c": "LMN",
+   "n": "Lumen Analytics (OPC) Pvt Ltd",
+   "e": "One person company",
+   "pan": "AAICL9043R",
+   "st": "07",
+   "id": "U72900DL2022OPC398811",
+   "p": "AR",
+   "m": "NK",
+   "gst": "07AAICL9043R1ZP",
+   "addr": "4th Floor, 21 Nehru Place, New Delhi 110019",
+   "email": "founder@lumen.example",
+   "ph": "9811077889",
+   "pos": "07"
+  },
+  {
+   "c": "VRD",
+   "n": "Vardhan and Sons",
+   "e": "Partnership",
+   "pan": "AAJFV6634D",
+   "st": "24",
+   "id": "",
+   "p": "AR",
+   "m": "VI",
+   "gst": "24AAJFV6634D1Z6",
+   "addr": "12 Ashram Road, Ahmedabad 380009",
+   "email": "vardhan@vardhanandsons.example",
+   "ph": "9824055667",
+   "pos": "24"
+  },
+  {
+   "c": "GFH",
+   "n": "Gupta Family HUF",
+   "e": "HUF",
+   "pan": "AAGHG1187E",
+   "st": "",
+   "id": "",
+   "p": "AR",
+   "m": "NK",
+   "gst": "",
+   "addr": "7 Model Colony, Pune 411016",
+   "email": "rgupta@mail.example",
+   "ph": "9850066778",
+   "pos": "27"
+  },
+  {
+   "c": "RMH",
+   "n": "Rohan Mehta",
+   "e": "Individual",
+   "pan": "BXQPM5512K",
+   "st": "",
+   "id": "",
+   "p": "AR",
+   "m": "NK",
+   "gst": "",
+   "addr": "Flat 1203, Lodha Park, Worli, Mumbai 400018",
+   "email": "rohan.mehta@mail.example",
+   "ph": "9867012345",
+   "pos": "27"
+  }
+ ],
+ "STAFF": {
+  "AR": "Anjali Rao",
+  "VI": "Vikram Iyer",
+  "NK": "Neha Kulkarni",
+  "RV": "Rahul Verma",
+  "FS": "Farah Sheikh"
+ },
+ "ROLE": {
+  "AR": "Partner",
+  "VI": "Manager",
+  "NK": "Senior",
+  "RV": "Article assistant",
+  "FS": "Accountant"
+ },
+ "TASKS": [
+  {
+   "id": 1,
+   "c": "SAF",
+   "s": "TDS deposit",
+   "per": "Nov 2026",
+   "due": "2026-12-07",
+   "st": "Waiting for documents",
+   "a": "FS",
+   "r": "VI"
+  },
+  {
+   "id": 2,
+   "c": "SAF",
+   "s": "GSTR-1",
+   "per": "Nov 2026",
+   "due": "2026-12-11",
+   "st": "Filed",
+   "a": "FS",
+   "r": "VI"
+  },
+  {
+   "id": 3,
+   "c": "SAF",
+   "s": "GSTR-3B",
+   "per": "Nov 2026",
+   "due": "2026-12-20",
+   "st": "Client approval",
+   "a": "FS",
+   "r": "VI"
+  },
+  {
+   "id": 4,
+   "c": "SAF",
+   "s": "PF and ESI",
+   "per": "Nov 2026",
+   "due": "2026-12-15",
+   "st": "In progress",
+   "a": "RV",
+   "r": "VI"
+  },
+  {
+   "id": 5,
+   "c": "SAF",
+   "s": "GSTR-9 / 9C",
+   "per": "FY 2025-26",
+   "due": "2026-12-31",
+   "st": "In progress",
+   "a": "NK",
+   "r": "VI"
+  },
+  {
+   "id": 6,
+   "c": "KVT",
+   "s": "GSTR-1",
+   "per": "Nov 2026",
+   "due": "2026-12-11",
+   "st": "In progress",
+   "a": "FS",
+   "r": "VI"
+  },
+  {
+   "id": 7,
+   "c": "KVT",
+   "s": "GSTR-3B",
+   "per": "Nov 2026",
+   "due": "2026-12-20",
+   "st": "Open",
+   "a": "FS",
+   "r": "VI"
+  },
+  {
+   "id": 8,
+   "c": "NHH",
+   "s": "GSTR-1",
+   "per": "Nov 2026",
+   "due": "2026-12-11",
+   "st": "In review",
+   "a": "RV",
+   "r": "NK"
+  },
+  {
+   "id": 9,
+   "c": "NHH",
+   "s": "Payroll",
+   "per": "Nov 2026",
+   "due": "2026-12-01",
+   "st": "In progress",
+   "a": "RV",
+   "r": "NK"
+  },
+  {
+   "id": 10,
+   "c": "LMN",
+   "s": "Bookkeeping",
+   "per": "Nov 2026",
+   "due": "2026-12-10",
+   "st": "Waiting for documents",
+   "a": "FS",
+   "r": "NK"
+  },
+  {
+   "id": 11,
+   "c": "LMN",
+   "s": "Advance tax",
+   "per": "Q3 FY 2026-27",
+   "due": "2026-12-15",
+   "st": "Open",
+   "a": "NK",
+   "r": "AR"
+  },
+  {
+   "id": 12,
+   "c": "VRD",
+   "s": "Bank reconciliation",
+   "per": "Nov 2026",
+   "due": "2026-12-08",
+   "st": "In progress",
+   "a": "FS",
+   "r": "VI"
+  },
+  {
+   "id": 13,
+   "c": "GFH",
+   "s": "Advance tax",
+   "per": "Q3 FY 2026-27",
+   "due": "2026-12-15",
+   "st": "Open",
+   "a": "NK",
+   "r": "AR"
+  },
+  {
+   "id": 14,
+   "c": "RMH",
+   "s": "Net worth certificate",
+   "per": "30 Nov 2026",
+   "due": "2026-12-09",
+   "st": "In review",
+   "a": "NK",
+   "r": "AR"
+  }
+ ],
+ "ENG": [
+  [
+   "SAF",
+   [
+    "GSTR-1",
+    "GSTR-3B",
+    "PF and ESI",
+    "TDS deposit"
+   ],
+   "FS"
+  ],
+  [
+   "KVT",
+   [
+    "GSTR-1",
+    "GSTR-3B"
+   ],
+   "FS"
+  ],
+  [
+   "NHH",
+   [
+    "GSTR-1",
+    "GSTR-3B",
+    "Payroll"
+   ],
+   "RV"
+  ],
+  [
+   "LMN",
+   [
+    "Bookkeeping"
+   ],
+   "FS"
+  ],
+  [
+   "VRD",
+   [
+    "Bank reconciliation"
+   ],
+   "FS"
+  ]
+ ],
+ "GDOC": [
+  {
+   "t": "INV",
+   "no": "INV/26-27/0092",
+   "d": "2026-04-03",
+   "c": "SAF",
+   "name": "Sharda Agro Foods Pvt Ltd",
+   "gstin": "27AAKCS4821M1ZW",
+   "addr": "Plot 14, MIDC Chakan, Pune 410501",
+   "pos": "27",
+   "email": "accounts@shardaagro.example",
+   "ph": "9820012345",
+   "lines": [
+    {
+     "d": "GST return filing, one year",
+     "sac": "9982",
+     "amt": 10999
+    }
+   ],
+   "gov": 0,
+   "govd": "",
+   "taxable": 10999,
+   "intra": true,
+   "cgst": 989.91,
+   "sgst": 989.91,
+   "igst": 0,
+   "total": 12979,
+   "round": 0.18
+  },
+  {
+   "t": "INV",
+   "no": "INV/26-27/0131",
+   "d": "2026-09-02",
+   "c": "SAF",
+   "name": "Sharda Agro Foods Pvt Ltd",
+   "gstin": "27AAKCS4821M1ZW",
+   "addr": "Plot 14, MIDC Chakan, Pune 410501",
+   "pos": "27",
+   "email": "accounts@shardaagro.example",
+   "ph": "9820012345",
+   "lines": [
+    {
+     "d": "Company annual compliance FY 2025-26",
+     "sac": "9982",
+     "amt": 14999
+    }
+   ],
+   "gov": 1200,
+   "govd": "Government fees paid on your behalf",
+   "taxable": 14999,
+   "intra": true,
+   "cgst": 1349.91,
+   "sgst": 1349.91,
+   "igst": 0,
+   "total": 18899,
+   "round": 0.18
+  },
+  {
+   "t": "INV",
+   "no": "INV/26-27/0140",
+   "d": "2026-10-05",
+   "c": "KVT",
+   "name": "Kaveri Textiles LLP",
+   "gstin": "29AAPFK7310Q1ZJ",
+   "addr": "22, 3rd Cross, Peenya Industrial Area, Bengaluru 560058",
+   "pos": "29",
+   "email": "finance@kaveritextiles.example",
+   "ph": "9845011223",
+   "lines": [
+    {
+     "d": "LLP annual compliance FY 2025-26",
+     "sac": "9982",
+     "amt": 7999
+    }
+   ],
+   "gov": 700,
+   "govd": "Government fees paid on your behalf",
+   "taxable": 7999,
+   "intra": false,
+   "sgst": 0,
+   "cgst": 0,
+   "igst": 1439.82,
+   "total": 10139,
+   "round": 0.18
+  },
+  {
+   "t": "INV",
+   "no": "INV/26-27/0152",
+   "d": "2026-11-02",
+   "c": "NHH",
+   "name": "Nandi Hills Hospitality Pvt Ltd",
+   "gstin": "29AAHCN2290B1ZK",
+   "addr": "Nandi Hills Road, Chikkaballapur 562103",
+   "pos": "29",
+   "email": "accounts@nandihills.example",
+   "ph": "9900123456",
+   "lines": [
+    {
+     "d": "Payroll, Nov 2026",
+     "sac": "9982",
+     "amt": 2999
+    }
+   ],
+   "gov": 0,
+   "govd": "",
+   "taxable": 2999,
+   "intra": false,
+   "sgst": 0,
+   "cgst": 0,
+   "igst": 539.82,
+   "total": 3539,
+   "round": 0.18
+  },
+  {
+   "t": "INV",
+   "no": "INV/26-27/0158",
+   "d": "2026-12-02",
+   "c": "RMH",
+   "name": "Rohan Mehta",
+   "gstin": "",
+   "addr": "Flat 1203, Lodha Park, Worli, Mumbai 400018",
+   "pos": "27",
+   "email": "rohan.mehta@mail.example",
+   "ph": "9867012345",
+   "lines": [
+    {
+     "d": "Net worth certificate",
+     "sac": "9982",
+     "amt": 2999
+    }
+   ],
+   "gov": 0,
+   "govd": "",
+   "taxable": 2999,
+   "intra": true,
+   "cgst": 269.91,
+   "sgst": 269.91,
+   "igst": 0,
+   "total": 3539,
+   "round": 0.18
+  },
+  {
+   "t": "INV",
+   "no": "INV/26-27/0159",
+   "d": "2026-12-03",
+   "c": "LMN",
+   "name": "Lumen Analytics (OPC) Pvt Ltd",
+   "gstin": "07AAICL9043R1ZP",
+   "addr": "4th Floor, 21 Nehru Place, New Delhi 110019",
+   "pos": "07",
+   "email": "founder@lumen.example",
+   "ph": "9811077889",
+   "lines": [
+    {
+     "d": "Bookkeeping, Nov 2026",
+     "sac": "9982",
+     "amt": 3999
+    }
+   ],
+   "gov": 0,
+   "govd": "",
+   "taxable": 3999,
+   "intra": false,
+   "sgst": 0,
+   "cgst": 0,
+   "igst": 719.82,
+   "total": 4719,
+   "round": 0.18
+  },
+  {
+   "t": "CN",
+   "no": "CN/26-27/0001",
+   "d": "2026-11-20",
+   "ref": "INV/26-27/0152",
+   "reason": "Fee reduced as agreed: two employees left in November",
+   "c": "NHH",
+   "name": "Nandi Hills Hospitality Pvt Ltd",
+   "gstin": "29AAHCN2290B1ZK",
+   "addr": "Nandi Hills Road, Chikkaballapur 562103",
+   "pos": "29",
+   "email": "accounts@nandihills.example",
+   "ph": "9900123456",
+   "lines": [
+    {
+     "d": "Payroll, Nov 2026: fee reduction",
+     "sac": "9982",
+     "amt": 500
+    }
+   ],
+   "gov": 0,
+   "taxable": 500,
+   "intra": false,
+   "sgst": 0,
+   "cgst": 0,
+   "igst": 90,
+   "total": 590,
+   "round": 0
+  }
+ ],
+ "PAY": [
+  {
+   "txn": "NEFT00927731",
+   "inv": "INV/26-27/0092",
+   "c": "SAF",
+   "d": "2026-04-15",
+   "time": "11:20",
+   "amt": 11879,
+   "tds": 1100,
+   "mode": "Bank transfer (NEFT)",
+   "online": false
+  },
+  {
+   "txn": "NEFT01407731",
+   "inv": "INV/26-27/0140",
+   "c": "KVT",
+   "d": "2026-10-17",
+   "time": "11:20",
+   "amt": 9339,
+   "tds": 800,
+   "mode": "Bank transfer (NEFT)",
+   "online": false
+  },
+  {
+   "txn": "NEFT01587731",
+   "inv": "INV/26-27/0158",
+   "c": "RMH",
+   "d": "2026-12-14",
+   "time": "11:20",
+   "amt": 3539,
+   "tds": 0,
+   "mode": "Bank transfer (NEFT)",
+   "online": false
+  }
+ ],
+ "ORDERS": [
+  {
+   "no": "ORD/26-27/0008",
+   "d": "2026-04-01",
+   "c": "SAF",
+   "s": "gst-returns",
+   "plan": "One year",
+   "fee": 10999,
+   "per": "year",
+   "bill": "Billed once a year in advance",
+   "term": "April 2026 to March 2027",
+   "inv": [
+    "INV/26-27/0092"
+   ],
+   "st": "Active",
+   "scope": [
+    "12 × GSTR-1 and 12 × GSTR-3B, or QRMP returns",
+    "Monthly ITC reconciliation",
+    "A named accountant",
+    "Due-date reminders by email and SMS"
+   ]
+  },
+  {
+   "no": "ORD/26-27/0041",
+   "d": "2026-08-25",
+   "c": "SAF",
+   "s": "roc-annual",
+   "plan": "Small company",
+   "fee": 14999,
+   "per": "one-time",
+   "bill": "Billed on starting work; government fees at actuals",
+   "term": "FY 2025-26 filings",
+   "inv": [
+    "INV/26-27/0131"
+   ],
+   "st": "In progress",
+   "scope": [
+    "AOC-4 and MGT-7A",
+    "DIR-3 KYC for 2 directors",
+    "Board and AGM minutes drafted",
+    "ITR-6",
+    "Quoted fee for FY 2025-26, agreed by email on 24 Aug 2026"
+   ]
+  },
+  {
+   "no": "ORD/26-27/0066",
+   "d": "2026-12-10",
+   "c": "SAF",
+   "s": "itr-biz",
+   "plan": "Revised return",
+   "fee": 7999,
+   "per": "one-time",
+   "bill": "Invoice raised when work is complete",
+   "term": "December 2026",
+   "inv": [],
+   "st": "Confirmed",
+   "scope": [
+    "Revised ITR-6 for FY 2025-26",
+    "Reconciliation with Form 26AS and AIS",
+    "Reply to any intimation under section 143(1)"
+   ]
+  }
+ ],
+ "BK": [
+  {
+   "id": "B1",
+   "d": "2026-11-01",
+   "party": "Kaveri Traders",
+   "dir": "in",
+   "amt": 118000,
+   "ref": "N305126741882"
+  },
+  {
+   "id": "B2",
+   "d": "2026-11-03",
+   "party": "R K Properties, rent Nov",
+   "dir": "out",
+   "amt": 45000,
+   "ref": "000412"
+  },
+  {
+   "id": "B3",
+   "d": "2026-11-06",
+   "party": "Shree Packaging",
+   "dir": "out",
+   "amt": 62540,
+   "ref": ""
+  },
+  {
+   "id": "B4",
+   "d": "2026-11-10",
+   "party": "Malabar Food Products",
+   "dir": "in",
+   "amt": 236000,
+   "ref": ""
+  },
+  {
+   "id": "B5",
+   "d": "2026-11-14",
+   "party": "GST cash ledger deposit",
+   "dir": "out",
+   "amt": 38610,
+   "ref": ""
+  },
+  {
+   "id": "B6",
+   "d": "2026-11-20",
+   "party": "Salaries Nov",
+   "dir": "out",
+   "amt": 312400,
+   "ref": ""
+  },
+  {
+   "id": "B7",
+   "d": "2026-11-28",
+   "party": "Ganesh Transport, chq 000419",
+   "dir": "out",
+   "amt": 27500,
+   "ref": "000419"
+  },
+  {
+   "id": "B8",
+   "d": "2026-11-29",
+   "party": "Om Stores, cheque deposited",
+   "dir": "in",
+   "amt": 54000,
+   "ref": ""
+  }
+ ],
+ "ST": [
+  {
+   "id": "S1",
+   "d": "2026-11-02",
+   "nar": "NEFT CR-HDFC0000123-KAVERI TRADERS-N305126741882",
+   "dir": "in",
+   "amt": 118000,
+   "m": {
+    "b": "B1",
+    "how": "Reference and amount",
+    "sc": 100,
+    "ok": false
+   }
+  },
+  {
+   "id": "S2",
+   "d": "2026-11-05",
+   "nar": "CHQ PAID-MICR CLG-000412-R K PROPERTIES",
+   "dir": "out",
+   "amt": 45000,
+   "m": {
+    "b": "B2",
+    "how": "Reference and amount",
+    "sc": 100,
+    "ok": false
+   }
+  },
+  {
+   "id": "S3",
+   "d": "2026-11-06",
+   "nar": "NEFT DR-ICIC0004521-SHREE PACKAGING IND",
+   "dir": "out",
+   "amt": 62540,
+   "m": {
+    "b": "B3",
+    "how": "Amount, date within 3 days, narration",
+    "sc": 95,
+    "ok": false
+   }
+  },
+  {
+   "id": "S4",
+   "d": "2026-11-12",
+   "nar": "IMPS-631612884-MALABAR FOOD PROD-UTIB",
+   "dir": "in",
+   "amt": 236000,
+   "m": {
+    "b": "B4",
+    "how": "Amount, date within 3 days, narration",
+    "sc": 83,
+    "ok": false
+   }
+  },
+  {
+   "id": "S5",
+   "d": "2026-11-14",
+   "nar": "GST PAYMENT CPIN 26112700012345",
+   "dir": "out",
+   "amt": 38610,
+   "m": {
+    "b": "B5",
+    "how": "Amount, date within 3 days, narration",
+    "sc": 69,
+    "ok": false
+   }
+  },
+  {
+   "id": "S6",
+   "d": "2026-11-20",
+   "nar": "SALARY BULK UPLOAD NOV 2026",
+   "dir": "out",
+   "amt": 312400,
+   "m": {
+    "b": "B6",
+    "how": "Amount, date within 3 days, narration",
+    "sc": 78,
+    "ok": false
+   }
+  },
+  {
+   "id": "S7",
+   "d": "2026-11-30",
+   "nar": "CHGS FOR CASH MGMT SERVICES INCL GST",
+   "dir": "out",
+   "amt": 590,
+   "m": null
+  }
+ ],
+ "CERTS": [
+  {
+   "id": "C1",
+   "c": "RMH",
+   "t": "Net worth certificate",
+   "purpose": "Submission to the visa authorities",
+   "asOf": "2026-11-30",
+   "prep": "NK",
+   "st": "In review",
+   "udin": "",
+   "rows": [
+    [
+     "Balances in savings accounts (HDFC Bank, SBI)",
+     1842500
+    ],
+    [
+     "Fixed deposits (SBI)",
+     2500000
+    ],
+    [
+     "Mutual fund units at NAV on 30 Nov 2026",
+     3175230
+    ],
+    [
+     "Residential flat, Baner, Pune (valuation report dated 21 Nov 2026)",
+     11200000
+    ],
+    [
+     "Gold jewellery (valuation report dated 21 Nov 2026)",
+     640000
+    ]
+   ],
+   "liab": [
+    [
+     "Housing loan outstanding (HDFC Ltd)",
+     3820000
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "c": "SAF",
+   "t": "Turnover certificate",
+   "purpose": "Working capital loan application",
+   "asOf": "2026-03-31",
+   "prep": "VI",
+   "st": "Approved",
+   "udin": "",
+   "years": [
+    [
+     "FY 2023-24",
+     31846220
+    ],
+    [
+     "FY 2024-25",
+     39210880
+    ],
+    [
+     "FY 2025-26",
+     48632410
+    ]
+   ]
+  }
+ ],
+ "PT": [
+  {
+   "n": "GSTR-3B",
+   "per": "Nov 2026",
+   "due": "2026-12-20",
+   "steps": [
+    "Data received",
+    "ITC matched with GSTR-2B",
+    "Summary sent for your approval",
+    "Tax paid",
+    "Filed"
+   ],
+   "at": 2,
+   "act": "approve",
+   "sum": [
+    [
+     "Output tax (CGST + SGST)",
+     41220
+    ],
+    [
+     "Input tax credit available",
+     27610
+    ],
+    [
+     "Payable in cash",
+     13610
+    ]
+   ]
+  },
+  {
+   "n": "TDS deposit",
+   "per": "Nov 2026",
+   "due": "2026-12-07",
+   "steps": [
+    "Vendor payments received",
+    "TDS worked out",
+    "Challan 281 paid"
+   ],
+   "at": 0,
+   "act": "upload"
+  },
+  {
+   "n": "GSTR-1",
+   "per": "Nov 2026",
+   "due": "2026-12-11",
+   "steps": [
+    "Sales data received",
+    "Checked",
+    "Filed"
+   ],
+   "at": 3,
+   "ref": "ARN AA271126091842A"
+  },
+  {
+   "n": "PF and ESI",
+   "per": "Nov 2026",
+   "due": "2026-12-15",
+   "steps": [
+    "Attendance and salary received",
+    "ECR prepared",
+    "Filed and paid"
+   ],
+   "at": 1
+  },
+  {
+   "n": "GSTR-9 / 9C",
+   "per": "FY 2025-26",
+   "due": "2026-12-31",
+   "steps": [
+    "Books closed",
+    "Reconciled with returns and audit",
+    "Sent for your approval",
+    "Filed"
+   ],
+   "at": 1
+  },
+  {
+   "n": "MGT-7A",
+   "per": "FY 2025-26",
+   "due": "2026-11-29",
+   "steps": [
+    "Shareholding confirmed",
+    "Form prepared",
+    "Filed with ROC"
+   ],
+   "at": 3,
+   "ref": "SRN AB4471230"
+  }
+ ],
+ "DOCS": [
+  {
+   "n": "Vendor payments for Nov 2026 (for TDS)",
+   "st": "Requested",
+   "f": ""
+  },
+  {
+   "n": "Sales register Nov 2026 (Excel)",
+   "st": "Accepted",
+   "f": "Sales_Nov26.xlsx"
+  },
+  {
+   "n": "Purchase invoices Nov 2026",
+   "st": "Accepted",
+   "f": "Purchases_Nov26.zip"
+  },
+  {
+   "n": "HDFC current account statement Nov 2026",
+   "st": "Uploaded",
+   "f": "HDFC_50200012_Nov26.csv"
+  },
+  {
+   "n": "Attendance sheet Nov 2026",
+   "st": "Requested",
+   "f": ""
+  }
+ ]
+}

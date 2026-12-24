@@ -1,0 +1,21 @@
+[Unit]
+Description=Athervin background work (email, reminders, due date extensions)
+After=network.target postgresql.service
+
+[Service]
+User=athervin
+Group=athervin
+WorkingDirectory=/opt/athervin/server
+EnvironmentFile=/etc/athervin.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/athervin-venv/bin/python manage.py worker
+Restart=always
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/athervin
+
+[Install]
+WantedBy=multi-user.target

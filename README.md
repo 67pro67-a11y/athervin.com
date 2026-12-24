@@ -2,14 +2,15 @@
 
 Website for **Athervin**, a tax and compliance firm. It covers GST, income tax, ROC, trademark, accounting and CA certificates.
 
-**Status: preview.** `index.html` is the complete front-end preview as one file. It runs in any browser with no server. All data in it is sample data:
-- the firm name, GSTIN, bank account, clients, staff and prices are placeholders;
-- sign-in is simulated;
-- no query, payment or message is actually sent.
+**Status: stage 1 of the live website is built.** Logins, queries, the client portal, documents, tasks, GST invoices, bank reconciliation, certificates and email work on a server. Not switched on yet: online payment (stage 2), SMS and WhatsApp (stage 3).
 
-The next stage is the real backend (Django + PostgreSQL on a Hostinger VPS in India). See [docs/go-live-hostinger.md](docs/go-live-hostinger.md).
+**To put it on your server, follow [docs/install-live.md](docs/install-live.md).**
 
-## View it
+There is one design file, `index.html`:
+- **Opened on its own**, it is the preview: sample data, and nothing is sent.
+- **On the server**, the same file is served with the real data and `server/core/live.js` added, so a design change shows in both.
+
+## See the preview
 
 Open `index.html` in a browser by double-clicking it. Use the **View as Admin / Client** switch at the top to see both sides.
 
@@ -27,7 +28,7 @@ The published preview is also at https://claude.ai/artifact/CimDbYrFEH23My2FMtUd
   - PF/ESI moved to the next working day when the 15th is a Sunday or holiday;
   - extensions applied automatically.
 - "Talk to an expert" and "Ask a question" flows, which pick the right expert by service.
-- Pay online, through a sandbox gateway page, with an email, SMS and WhatsApp receipt preview.
+- Pay online (preview only), through a sandbox gateway page, with an email, SMS and WhatsApp receipt preview.
 
 **Client portal**
 - Filings, document uploads and approvals.
@@ -44,35 +45,38 @@ The published preview is also at https://claude.ai/artifact/CimDbYrFEH23My2FMtUd
 
 1. **Ask for the change.** Describe what you want, for example "make the plans section smaller".
 2. **The change is made here**, in this repository, and the live site isn't touched.
-3. **Check it on the test site** (`staging.athervin.in` once the server is set up), or open the updated `index.html`.
-4. **Approve it.** It's then copied to the live site, after a snapshot backup of the server.
+3. **Check it** in the preview.
+4. **Put it live** with one command on the server: `/opt/athervin/deploy/update.sh`. It backs up your data first.
 5. **Undo at any time.** Every version is kept in this repository's history and can be restored.
 
-Everyday content (prices, services, due dates, firm details) will be edited from the Admin panel of the live site, with no code change needed.
+Prices, services, staff, expert emails, holidays and firm details are changed in **Admin → Settings**, with no code change.
+
+Prices on the server belong to you: an update never overwrites them. If prices are changed in `index.html` instead, run `node tools/export_seed.js`, then on the server `athervin load_catalogue --overwrite SERVICE-ID`.
 
 ## Tests
 
-`tests/smoke.js` checks, on laptop and phone sizes:
-- every main page opens with no script errors and no sideways scrolling;
-- the expert form opens;
-- plans appear;
-- order and invoice PDFs download.
+```
+npm install && npm test                                    # the preview
+cd server && pip install -r requirements.txt
+DEBUG=1 python manage.py test --parallel 3 --exclude-tag browser   # rules, access, billing, due dates
+DEBUG=1 python manage.py test core.tests.test_browser              # clicks through the live site as visitor, client and partner
+```
 
-```
-npm install
-npx playwright install chromium
-npm test
-```
+The server tests need PostgreSQL with a user `athervin` (password `athervin`) that may create databases.
 
 ## Files
 
 | Path | What |
 |---|---|
-| `index.html` | The whole website preview |
-| `tests/smoke.js` | Automated checks of pages and main buttons |
-| `docs/deploy-vps.md` | **Upload the website to your VPS**: domain, nginx, https, and one-command updates with undo |
-| `deploy/` | Ready-made web server configs for **athervin.com** (`nginx-athervin.conf`) and the test address **staging.athervin.com** (`nginx-athervin-staging.conf`), and the update script (`update.sh`) used by that guide |
-| `docs/go-live-hostinger.md` | Full steps to go live on Hostinger (hPanel): VPS in India, email, payment gateway, SMS (DLT), WhatsApp, testing |
-| `docs/go-live-aws.md` | The same steps for AWS Mumbai, as an alternative |
+| `index.html` | The design, and the whole preview |
+| `server/` | The live website: Django with PostgreSQL |
+| `server/core/live.js` | Connects the design's buttons to the server |
+| `server/core/api.py` | Every action a button can do, and who may do it |
+| `server/core/notices.py` | Reads due date extensions from official websites and applies them |
+| `deploy/` | Install, update, backup and restore scripts for the server |
+| `docs/install-live.md` | **Put the live website on your Hostinger VPS** |
+| `docs/go-live-hostinger.md` | The full plan, with payment gateway, SMS (DLT) and WhatsApp |
+| `docs/go-live-aws.md` | The same plan for AWS Mumbai, as an alternative |
+| `tests/` | Browser tests for the preview (`smoke.js`) and the live site (`live.js`) |
 
 **Never commit passwords or API keys to this repository.** They belong in the server's protected settings file. See step 8 of the go-live guide.

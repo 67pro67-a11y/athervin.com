@@ -1,0 +1,2139 @@
+{
+ "CATS": [
+  {
+   "id": "start",
+   "name": "Business registration",
+   "blurb": "Companies, LLPs, section 8, Startup India and foreign entities",
+   "desc": "The structure you choose decides your liability, tax, compliance cost and ability to raise money. We help you pick the right one and handle incorporation from digital signatures to the certificate of incorporation, PAN and TAN."
+  },
+  {
+   "id": "reg",
+   "name": "Other registrations",
+   "blurb": "IEC, ICEGATE, Udyam, shop licence, professional tax, ESI, EPF and FSSAI",
+   "desc": "The licences and registrations a business needs to trade, import, export, employ staff or sell food, filed on the right government portal and tracked to approval."
+  },
+  {
+   "id": "gst",
+   "name": "GST",
+   "blurb": "Registration, returns, annual returns, LUT, amendments, notices and appeals",
+   "desc": "Everything from getting a GSTIN to monthly returns, annual reconciliation and defending notices and appeals, with input tax credit checked against GSTR-2B every month."
+  },
+  {
+   "id": "proj",
+   "name": "Projects",
+   "blurb": "Project reports, CMA data and government subsidy applications",
+   "desc": "Bank-ready project reports and CMA data for term and working capital loans, and applications under central and state subsidy schemes."
+  },
+  {
+   "id": "esi",
+   "name": "ESI and EPF",
+   "blurb": "Monthly ESI and provident fund returns",
+   "desc": "Monthly ESI and EPF contributions worked out from your payroll, filed and paid by the 15th, with new joiners and exits handled."
+  },
+  {
+   "id": "mca",
+   "name": "MCA compliance",
+   "blurb": "Annual filings, DPT-3, charges, office change, MOA/AOA changes and closure",
+   "desc": "Annual ROC filings for companies and LLPs, and the event-based forms that follow board decisions, so directors stay clear of late fees and disqualification."
+  },
+  {
+   "id": "tm",
+   "name": "Trademark",
+   "blurb": "Registration, objections, oppositions, rectification, infringement and renewal",
+   "desc": "Protecting your brand from the first search to registration, and defending it through objections, oppositions, rectification and infringement notices."
+  },
+  {
+   "id": "pt",
+   "name": "Professional tax",
+   "blurb": "Professional tax returns and payments",
+   "desc": "State professional tax deducted from salaries and paid with monthly or annual returns, depending on your state."
+  },
+  {
+   "id": "it",
+   "name": "Income tax",
+   "blurb": "Returns, TDS, Form 15CA/15CB, notices and assessments",
+   "desc": "Income tax returns for individuals, businesses and non-profits, the full TDS cycle, and representation when the department asks questions."
+  },
+  {
+   "id": "adv",
+   "name": "Expert consultancy",
+   "blurb": "CA, labour law and legal consultancy",
+   "desc": "Time with an expert on a tax, labour law or legal question, with written notes of the advice afterwards."
+  },
+  {
+   "id": "acc",
+   "name": "Accounting",
+   "blurb": "Bookkeeping, bank reconciliation and financial statements",
+   "desc": "Monthly books kept by a named accountant, bank statements reconciled every month, and year-end financial statements ready for audit."
+  },
+  {
+   "id": "cert",
+   "name": "CA certificates",
+   "blurb": "Net worth, turnover and fund utilisation certificates with UDIN",
+   "desc": "Certificates for visas, tenders, banks and funding bodies, examined from your records and issued with a UDIN that the recipient can verify."
+  }
+ ],
+ "SV": [
+  {
+   "id": "pvt-ltd",
+   "cat": "start",
+   "name": "Private limited company",
+   "blurb": "Incorporation through SPICe+ with PAN, TAN, EPFO and ESIC numbers issued together.",
+   "price": 5000,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "A private limited company needs at least two directors and two shareholders (who can be the same people), and one director must be resident in India. Each owner's liability is limited to their shares, and it is the usual choice for startups that plan to raise investment. We handle the digital signatures, name approval, MOA and AOA, and the SPICe+ forms that also issue the company's PAN, TAN, EPFO and ESIC numbers.",
+   "docs": [
+    "PAN and Aadhaar of each director or partner",
+    "Passport-size photograph of each director or partner",
+    "Address proof of each director or partner (bank statement or utility bill, not older than 2 months)",
+    "Registered office: rent agreement or ownership proof, owner's NOC and a recent utility bill"
+   ],
+   "steps": [
+    [
+     "Digital signatures for directors",
+     "Day 1–2",
+     "DSC"
+    ],
+    [
+     "Name reserved (SPICe+ Part A)",
+     "Day 2–4",
+     "SRN"
+    ],
+    [
+     "MOA and AOA drafted for your approval",
+     "Day 3–5",
+     ""
+    ],
+    [
+     "SPICe+ Part B, AGILE-PRO-S, PAN and TAN filed",
+     "Day 5–7",
+     "SRN"
+    ],
+    [
+     "Certificate of incorporation issued",
+     "Day 10–15",
+     "CIN"
+    ]
+   ],
+   "plans": [
+    {
+     "n": "Standard",
+     "p": 5000,
+     "b": "one-time",
+     "i": [
+      "2 digital signatures",
+      "Name approval",
+      "MOA and AOA drafting",
+      "Incorporation certificate, PAN and TAN",
+      "Bank account opening documents"
+     ]
+    },
+    {
+     "n": "Company plus GST",
+     "p": 10999,
+     "b": "one-time",
+     "f": 1,
+     "i": [
+      "Everything in Standard",
+      "GST registration",
+      "Udyam registration",
+      "First-year compliance calendar set up in your portal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "public-ltd",
+   "cat": "start",
+   "name": "Public limited company",
+   "blurb": "Incorporation for companies that need seven or more shareholders or plan to raise money from the public.",
+   "price": 9000,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "A public limited company needs at least three directors and seven shareholders. Its shares can be freely transferred and it can later list on a stock exchange or invite investment from the public, in return for stricter disclosure and governance rules. We prepare the incorporation documents and file SPICe+ with the Registrar of Companies.",
+   "docs": [
+    "PAN and Aadhaar of each director or partner",
+    "Passport-size photograph of each director or partner",
+    "Address proof of each director or partner (bank statement or utility bill, not older than 2 months)",
+    "Registered office: rent agreement or ownership proof, owner's NOC and a recent utility bill",
+    "Names, addresses and shareholding of all seven or more shareholders"
+   ],
+   "steps": [
+    [
+     "Digital signatures for directors",
+     "Day 1–2",
+     "DSC"
+    ],
+    [
+     "Name reserved (SPICe+ Part A)",
+     "Day 2–4",
+     "SRN"
+    ],
+    [
+     "MOA and AOA drafted for your approval",
+     "Day 3–5",
+     ""
+    ],
+    [
+     "SPICe+ Part B, AGILE-PRO-S, PAN and TAN filed",
+     "Day 5–7",
+     "SRN"
+    ],
+    [
+     "Certificate of incorporation issued",
+     "Day 10–15",
+     "CIN"
+    ]
+   ]
+  },
+  {
+   "id": "llp",
+   "cat": "start",
+   "name": "Limited liability partnership",
+   "blurb": "LLP incorporation through FiLLiP, with the LLP agreement filed in Form 3.",
+   "price": 5999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "An LLP needs at least two designated partners, one of whom must live in India. Each partner's liability is limited to their agreed contribution, and the yearly compliance is lighter than a company's. We reserve the name, file the FiLLiP incorporation form, and draft and file the LLP agreement in Form 3 within 30 days of incorporation.",
+   "docs": [
+    "PAN and Aadhaar of each director or partner",
+    "Passport-size photograph of each director or partner",
+    "Address proof of each director or partner (bank statement or utility bill, not older than 2 months)",
+    "Registered office: rent agreement or ownership proof, owner's NOC and a recent utility bill",
+    "Capital contribution and profit-sharing ratio of each partner"
+   ],
+   "steps": [
+    [
+     "Digital signatures for partners",
+     "Day 1–2",
+     "DSC"
+    ],
+    [
+     "Name reserved (RUN-LLP)",
+     "Day 2–4",
+     "SRN"
+    ],
+    [
+     "FiLLiP filed",
+     "Day 4–6",
+     "SRN"
+    ],
+    [
+     "Certificate of incorporation issued",
+     "Day 10–15",
+     "LLPIN"
+    ],
+    [
+     "LLP agreement filed in Form 3",
+     "Within 30 days",
+     "SRN"
+    ]
+   ]
+  },
+  {
+   "id": "sec8",
+   "cat": "start",
+   "name": "Section 8 company",
+   "blurb": "Non-profit company for charity, education, social welfare, arts, sports or the environment.",
+   "price": 10000,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "A section 8 company is licensed by the central government to promote charitable objects. Its income must be used for those objects and cannot be paid out as dividends, and it is exempt from some stamp duty and naming rules. We draft the objects and the MOA and AOA, obtain the section 8 licence and incorporate through SPICe+. Registration under sections 12AB and 80G of the Income Tax Act can follow.",
+   "docs": [
+    "PAN and Aadhaar of each director or partner",
+    "Passport-size photograph of each director or partner",
+    "Address proof of each director or partner (bank statement or utility bill, not older than 2 months)",
+    "Registered office: rent agreement or ownership proof, owner's NOC and a recent utility bill",
+    "Statement of the activities planned for the next three years",
+    "Estimated income and expenditure for the next three years"
+   ],
+   "steps": [
+    [
+     "Digital signatures for directors",
+     "Day 1–2",
+     "DSC"
+    ],
+    [
+     "Name reserved (SPICe+ Part A)",
+     "Day 2–4",
+     "SRN"
+    ],
+    [
+     "MOA and AOA drafted for your approval",
+     "Day 3–5",
+     ""
+    ],
+    [
+     "SPICe+ Part B, AGILE-PRO-S, PAN and TAN filed",
+     "Day 5–7",
+     "SRN"
+    ],
+    [
+     "Certificate of incorporation issued",
+     "Day 10–15",
+     "CIN"
+    ]
+   ]
+  },
+  {
+   "id": "startup-india",
+   "cat": "start",
+   "name": "Startup India recognition",
+   "blurb": "DPIIT recognition for innovative startups, and the 80-IAC tax exemption application.",
+   "price": 4999,
+   "per": "one-time",
+   "desc": "Recognition by the Department for Promotion of Industry and Internal Trade (DPIIT) is open to private companies, LLPs and registered partnerships that are under ten years old, have never had turnover above ₹100 crore, and are working on an innovative product, process or scalable business model. Recognised startups can self-certify under several labour and environment laws, get cheaper patent and trademark filing, and apply for a three-year income tax holiday under section 80-IAC. We write the innovation note, file the application and follow it up.",
+   "docs": [
+    "Certificate of incorporation or registration",
+    "A short description of the innovation",
+    "Pitch deck or website link",
+    "Details of directors or partners",
+    "Patents, awards or funding letters, if any"
+   ],
+   "steps": [
+    [
+     "Eligibility checked",
+     "Day 1",
+     ""
+    ],
+    [
+     "Innovation note drafted for your approval",
+     "Day 2–4",
+     ""
+    ],
+    [
+     "Application filed on the Startup India portal",
+     "Day 4–5",
+     "Application no."
+    ],
+    [
+     "DPIIT recognition issued",
+     "Usually 2–4 weeks",
+     "Certificate no."
+    ],
+    [
+     "Optional 80-IAC application to the inter-ministerial board",
+     "After recognition",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "foreign-co",
+   "cat": "start",
+   "name": "Foreign company",
+   "blurb": "Branch, liaison or project office of an overseas company in India.",
+   "price": 20000,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "An overseas company can operate in India through a liaison office (representation only), a branch office (limited trading and services) or a project office (for a specific contract). Setting one up needs approval through an authorised dealer bank under RBI rules, followed by registration with the Registrar of Companies in Form FC-1 within 30 days of establishing a place of business. We prepare the application, coordinate with the bank, and handle the ROC filing, PAN and TAN.",
+   "docs": [
+    "Parent's certificate of incorporation and constitution, apostilled",
+    "Latest audited accounts of the parent",
+    "Board resolution approving the Indian office",
+    "Passport and address proof of the authorised representative",
+    "Proof of the office address in India"
+   ],
+   "steps": [
+    [
+     "Best structure advised",
+     "Week 1",
+     ""
+    ],
+    [
+     "Application filed with the authorised dealer bank (Form FNC)",
+     "Week 2",
+     "UIN from RBI"
+    ],
+    [
+     "Form FC-1 filed with the ROC",
+     "Within 30 days of setting up",
+     "SRN"
+    ],
+    [
+     "PAN, TAN and bank account",
+     "After FC-1",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "subsidiary",
+   "cat": "start",
+   "name": "Indian subsidiary of a foreign company",
+   "blurb": "Private limited company owned by an overseas parent, with FDI reporting to RBI.",
+   "price": 25000,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "An Indian subsidiary is a private limited company whose shares are held by the foreign parent. Most sectors allow 100% foreign investment under the automatic route. The company needs at least two directors, one of whom has stayed in India for at least 182 days in the previous year. After the parent remits the share capital, the allotment must be reported to RBI in Form FC-GPR within 30 days. We handle incorporation, the FDI reporting and the first-year compliance set-up.",
+   "docs": [
+    "Parent's certificate of incorporation and board resolution, apostilled",
+    "Passports and address proofs of foreign directors, apostilled",
+    "PAN and Aadhaar of the resident Indian director",
+    "Registered office proof in India"
+   ],
+   "steps": [
+    [
+     "Digital signatures for directors",
+     "Day 1–5",
+     "DSC"
+    ],
+    [
+     "Name reserved",
+     "Day 5–7",
+     "SRN"
+    ],
+    [
+     "SPICe+ filed and company incorporated",
+     "Day 15–20",
+     "CIN"
+    ],
+    [
+     "Bank account opened and share capital received",
+     "After incorporation",
+     ""
+    ],
+    [
+     "Allotment reported in FC-GPR",
+     "Within 30 days of allotment",
+     "FIRMS reference"
+    ]
+   ]
+  },
+  {
+   "id": "foreign-director",
+   "cat": "start",
+   "name": "Director services for foreign companies",
+   "blurb": "Director services for a foreign-owned company in India, billed per year.",
+   "price": 10000,
+   "per": "year",
+   "desc": "Director services for a foreign-owned company in India, including an Indian resident director where section 149(3) of the Companies Act requires one. Board meetings, director KYC and statutory registers are handled through the year.",
+   "docs": [
+    "Certificate of incorporation, MOA and AOA",
+    "Board resolution appointing the director",
+    "Scope and indemnity letter from the parent company",
+    "Company PAN and registered office details"
+   ]
+  },
+  {
+   "id": "virtual-office",
+   "cat": "start",
+   "name": "Virtual office",
+   "blurb": "A business address for company, LLP and GST registration, with the documents the authorities ask for.",
+   "price": 2500,
+   "per": "month",
+   "desc": "A virtual office gives your business a registered office address without renting space. You get a rent or leave and licence agreement, the owner's NOC and a recent utility bill, which can be used for company or LLP incorporation, GST registration and other licences. Letters and notices received at the address are scanned and sent to you. GST officers may visit the address to verify it, so the address stays available for verification.",
+   "docs": [
+    "PAN and Aadhaar of the director, partner or proprietor",
+    "Certificate of incorporation, or the proposed business name if not yet registered",
+    "Business PAN, if already issued",
+    "Nature of business"
+   ],
+   "steps": [
+    [
+     "KYC and business details checked",
+     "Day 1",
+     ""
+    ],
+    [
+     "Address chosen and agreement drafted",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "Agreement signed, NOC and utility bill shared",
+     "Day 2–3",
+     "Address documents"
+    ],
+    [
+     "Mail handling starts",
+     "From day 3",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "iec",
+   "cat": "reg",
+   "name": "IEC code",
+   "blurb": "Importer exporter code from DGFT, needed for any import or export.",
+   "price": 1999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "Every business that imports or exports goods, and most that export services, needs a 10-digit Importer Exporter Code from the Directorate General of Foreign Trade. It is linked to the business PAN and valid for life, but it must be updated on the DGFT portal every year between April and June or it is deactivated. We apply for the IEC and can take care of the yearly update.",
+   "docs": [
+    "PAN of the business",
+    "Aadhaar of the proprietor, a partner or a director",
+    "Address proof of the business",
+    "Cancelled cheque or bank certificate"
+   ],
+   "steps": [
+    [
+     "Application filed on the DGFT portal",
+     "Day 1",
+     ""
+    ],
+    [
+     "Fee paid and application e-signed",
+     "Day 1",
+     ""
+    ],
+    [
+     "IEC issued",
+     "Day 1–3",
+     "IEC"
+    ]
+   ]
+  },
+  {
+   "id": "icegate",
+   "cat": "reg",
+   "name": "ICEGATE registration",
+   "blurb": "Customs e-filing portal registration for importers, exporters and their agents.",
+   "price": 2499,
+   "per": "one-time",
+   "desc": "ICEGATE is the Customs portal for filing bills of entry and shipping bills, paying duty online, tracking IGST refunds on exports and checking the status of documents. Registration needs a valid IEC and a class 3 digital signature. We register the business, map the digital signature, and show your team how to track shipments and refunds.",
+   "docs": [
+    "IEC",
+    "Class 3 digital signature of the authorised signatory",
+    "PAN and GSTIN",
+    "Email and mobile number of the authorised person"
+   ],
+   "steps": [
+    [
+     "Profile created",
+     "Day 1",
+     ""
+    ],
+    [
+     "Digital signature registered",
+     "Day 1",
+     ""
+    ],
+    [
+     "OTP verification",
+     "Day 1",
+     ""
+    ],
+    [
+     "Registration approved",
+     "Day 2–5",
+     "ICEGATE ID"
+    ]
+   ]
+  },
+  {
+   "id": "udyam",
+   "cat": "reg",
+   "name": "Udyam registration",
+   "blurb": "Free MSME registration that unlocks priority lending and payment protection.",
+   "price": 999,
+   "per": "one-time",
+   "desc": "Udyam registration classifies a business as micro, small or medium based on its investment and turnover. It gives access to priority-sector bank loans, collateral-free credit guarantees, benefits in government tenders, and protection against late payments under the MSMED Act, where buyers must pay within 45 days. The registration is Aadhaar-based and has no government fee; we file it and keep the details up to date.",
+   "docs": [
+    "Aadhaar of the proprietor, managing partner or director",
+    "PAN of the business",
+    "GSTIN, if registered",
+    "Bank account details",
+    "Investment in plant and machinery and last year's turnover"
+   ],
+   "steps": [
+    [
+     "Aadhaar verified by OTP",
+     "Day 1",
+     ""
+    ],
+    [
+     "Details filed",
+     "Day 1",
+     ""
+    ],
+    [
+     "Udyam certificate issued",
+     "Day 1–2",
+     "Udyam no."
+    ]
+   ]
+  },
+  {
+   "id": "shop",
+   "cat": "reg",
+   "name": "Shop and establishment registration",
+   "blurb": "Registration under your state's shops act for any office, shop or commercial premises.",
+   "price": 2499,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "Most states require every shop, office, restaurant and commercial establishment to register under their Shops and Establishments Act, usually within 30 days of opening. The certificate is often asked for when opening a current account or applying for other licences, and the Act sets the rules on working hours, holidays and employee records. We file the application with the state labour department and track it to approval.",
+   "docs": [
+    "Proof of the premises (rent agreement or ownership)",
+    "ID and address proof of the owner",
+    "Photograph of the establishment with its name board",
+    "Number of employees",
+    "PAN"
+   ],
+   "steps": [
+    [
+     "Application filed",
+     "Day 1–2",
+     "Application no."
+    ],
+    [
+     "Fee paid",
+     "Day 2",
+     ""
+    ],
+    [
+     "Inspection, if the state requires one",
+     "Varies",
+     ""
+    ],
+    [
+     "Certificate issued",
+     "1–3 weeks",
+     "Registration no."
+    ]
+   ]
+  },
+  {
+   "id": "pt-reg",
+   "cat": "reg",
+   "name": "Professional tax registration",
+   "blurb": "Employer and business enrolment for professional tax in states that levy it.",
+   "price": 1499,
+   "per": "one-time",
+   "desc": "States such as Maharashtra, Karnataka, West Bengal, Gujarat, Tamil Nadu and Telangana levy professional tax. Employers must register to deduct it from salaries and pay it to the state, and in many states the business and its directors or partners must also enrol to pay their own tax; in Maharashtra these are the PTRC and PTEC certificates. We register you on the state portal and set up the payment schedule.",
+   "docs": [
+    "PAN of the business",
+    "Certificate of incorporation or partnership deed",
+    "Address proof of the business",
+    "Salary details of employees",
+    "ID proof of the proprietor, partners or directors"
+   ]
+  },
+  {
+   "id": "esi-reg",
+   "cat": "reg",
+   "name": "ESI registration",
+   "blurb": "Employer registration with ESIC once you have 10 or more employees.",
+   "price": 2499,
+   "per": "one-time",
+   "desc": "Employers with 10 or more employees (20 in some states) must register with the Employees' State Insurance Corporation within 15 days of becoming covered. ESI gives employees earning up to ₹21,000 a month medical care and sickness and maternity benefits, funded by contributions of 3.25% from the employer and 0.75% from the employee. We register the establishment, obtain its 17-digit code and register your existing employees.",
+   "docs": [
+    "Certificate of incorporation or partnership deed",
+    "PAN and address proof of the business",
+    "List of employees with wages and Aadhaar",
+    "Bank account details",
+    "ID proof of directors or partners"
+   ],
+   "steps": [
+    [
+     "Employer registered",
+     "Day 1–2",
+     "ESIC code"
+    ],
+    [
+     "Employees registered",
+     "Day 2–3",
+     "IP numbers"
+    ],
+    [
+     "First monthly contribution set up",
+     "Next month",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "epf-reg",
+   "cat": "reg",
+   "name": "EPF registration",
+   "blurb": "Employer registration with EPFO, compulsory from 20 employees.",
+   "price": 2499,
+   "per": "one-time",
+   "desc": "Establishments with 20 or more employees must register with the Employees' Provident Fund Organisation, and smaller ones can join voluntarily. The employer and the employee each contribute 12% of basic wages and dearness allowance towards the employee's provident fund and pension. We register the establishment on the EPFO portal, obtain the establishment code and create UANs for your employees.",
+   "docs": [
+    "Certificate of incorporation or partnership deed",
+    "PAN and address proof of the business",
+    "Digital signature of the employer",
+    "List of employees with wages, Aadhaar and bank details"
+   ],
+   "steps": [
+    [
+     "Establishment registered",
+     "Day 1–3",
+     "Establishment code"
+    ],
+    [
+     "UANs created for employees",
+     "Day 3–5",
+     "UAN"
+    ],
+    [
+     "First ECR set up",
+     "Next month",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "fssai",
+   "cat": "reg",
+   "name": "FSSAI registration",
+   "blurb": "Basic registration, state licence or central licence for food businesses.",
+   "price": 1999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "Anyone who makes, stores, transports, sells or serves food needs FSSAI registration or a licence, applied for on the FoSCoS portal. Businesses with turnover up to ₹12 lakh take a basic registration, those up to ₹20 crore a state licence, and larger businesses, importers and some others a central licence. We work out which one applies, prepare the application and the food safety plan where needed, and track it to the licence.",
+   "docs": [
+    "Photo ID of the proprietor, partners or directors",
+    "Proof of the premises",
+    "List of food categories handled",
+    "Layout plan of the unit (licences only)",
+    "Water test report (manufacturers)"
+   ],
+   "steps": [
+    [
+     "Category of licence decided",
+     "Day 1",
+     ""
+    ],
+    [
+     "Application filed on FoSCoS",
+     "Day 2",
+     "Application no."
+    ],
+    [
+     "Inspection or queries, if any",
+     "Varies",
+     ""
+    ],
+    [
+     "Registration or licence issued",
+     "7–60 days",
+     "FSSAI no."
+    ]
+   ]
+  },
+  {
+   "id": "dsc",
+   "cat": "reg",
+   "name": "Digital signature (DSC)",
+   "blurb": "Class 3 digital signature on a USB token, for MCA, GST and income tax filings.",
+   "price": 800,
+   "per": "one-time",
+   "desc": "A class 3 digital signature certificate from a licensed certifying authority, with online verification, delivered on a USB token. Directors need one for MCA forms, and businesses use it for income tax audit reports, GST filings and e-tenders.",
+   "docs": [
+    "PAN and Aadhaar",
+    "Passport-size photograph",
+    "Email address and mobile number linked to Aadhaar"
+   ]
+  },
+  {
+   "id": "gst-reg",
+   "cat": "gst",
+   "name": "GST registration",
+   "blurb": "Application in REG-01 through to your GSTIN, including officer queries.",
+   "price": 1499,
+   "per": "one-time",
+   "desc": "Registration is compulsory once turnover crosses ₹40 lakh for goods or ₹20 lakh for services (lower limits apply in some special-category states), and from the start for interstate sellers of goods, e-commerce sellers and several other cases. Voluntary registration lets a smaller business claim input tax credit and bill GST-registered customers. We file REG-01, answer the officer's queries and deliver your GSTIN.",
+   "docs": [
+    "PAN of the business",
+    "Aadhaar of the proprietor, partners or directors",
+    "Proof of the place of business and the owner's NOC",
+    "Cancelled cheque or bank statement",
+    "Photograph of the authorised signatory"
+   ],
+   "steps": [
+    [
+     "Application started on the GST portal",
+     "Day 1",
+     "TRN"
+    ],
+    [
+     "REG-01 filed after Aadhaar authentication",
+     "Day 1–2",
+     "ARN"
+    ],
+    [
+     "Review by the GST officer, queries answered",
+     "About 7 working days",
+     ""
+    ],
+    [
+     "Registration certificate REG-06 issued",
+     "After approval",
+     "GSTIN"
+    ]
+   ]
+  },
+  {
+   "id": "gst-returns",
+   "cat": "gst",
+   "name": "Monthly and quarterly GST returns",
+   "blurb": "GSTR-1 and GSTR-3B each month, or quarterly under QRMP, with input tax credit matched to GSTR-2B.",
+   "price": 999,
+   "per": "month",
+   "desc": "Regular taxpayers file GSTR-1 (sales) by the 11th and GSTR-3B (summary and tax payment) by the 20th of the following month. Businesses with turnover up to ₹5 crore can choose the quarterly QRMP scheme instead and pay tax monthly. Each month we reconcile your purchases with GSTR-2B and the Invoice Management System so you claim only the credit your suppliers have reported, then file after you approve.",
+   "docs": [
+    "Sales register or invoices for the period",
+    "Purchase invoices and expense bills",
+    "Credit and debit notes",
+    "Bank statement for the period"
+   ],
+   "steps": [
+    [
+     "Reminder on the 1st with your upload link",
+     "1st",
+     ""
+    ],
+    [
+     "You upload sales and purchase data",
+     "By the 5th",
+     ""
+    ],
+    [
+     "ITC matched with GSTR-2B and IMS",
+     "By the 9th",
+     ""
+    ],
+    [
+     "GSTR-1 filed",
+     "By the 11th",
+     "ARN"
+    ],
+    [
+     "You approve the GSTR-3B summary and pay tax",
+     "By the 18th",
+     ""
+    ],
+    [
+     "GSTR-3B filed",
+     "By the 20th",
+     "ARN"
+    ]
+   ],
+   "plans": [
+    {
+     "n": "Single month",
+     "p": 999,
+     "b": "month",
+     "i": [
+      "GSTR-1 and GSTR-3B for one month",
+      "ITC check against GSTR-2B",
+      "Filing acknowledgements in your portal"
+     ]
+    },
+    {
+     "n": "One year",
+     "p": 10999,
+     "b": "year",
+     "f": 1,
+     "i": [
+      "12 × GSTR-1 and 12 × GSTR-3B, or QRMP returns",
+      "Monthly ITC reconciliation",
+      "A named accountant",
+      "Due-date reminders by email and SMS"
+     ]
+    },
+    {
+     "n": "One year with books and ITR",
+     "p": 24999,
+     "b": "year",
+     "i": [
+      "Everything in One year",
+      "Monthly bookkeeping and bank reconciliation",
+      "Financial statements",
+      "Income tax return"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gstr9",
+   "cat": "gst",
+   "name": "Annual returns GSTR-9 / 9C",
+   "blurb": "Annual return, and the reconciliation statement for turnover above ₹5 crore.",
+   "price": 4999,
+   "per": "year",
+   "desc": "GSTR-9 summarises a year's sales, input tax credit and tax paid. It is compulsory for businesses with turnover above ₹2 crore and optional below that, and businesses above ₹5 crore also file GSTR-9C, a self-certified reconciliation between the audited accounts and the returns. Both are due on 31 December after the financial year. We reconcile the books with GSTR-1, GSTR-3B and GSTR-2B, report any differences and file.",
+   "docs": [
+    "Audited financial statements (for GSTR-9C)",
+    "Sales and purchase registers for the year",
+    "Input tax credit register",
+    "Monthly returns and GSTR-2B for the year"
+   ],
+   "steps": [
+    [
+     "Books reconciled with GSTR-1, GSTR-3B and GSTR-2B",
+     "Weeks 1–2",
+     ""
+    ],
+    [
+     "Differences explained to you, extra tax paid if needed",
+     "Week 2",
+     "DRC-03"
+    ],
+    [
+     "GSTR-9 and 9C prepared for your approval",
+     "Week 3",
+     ""
+    ],
+    [
+     "Filed",
+     "By 31 December",
+     "ARN"
+    ]
+   ]
+  },
+  {
+   "id": "lut",
+   "cat": "gst",
+   "name": "LUT for exports",
+   "blurb": "Letter of undertaking to export, or supply to SEZs, without paying IGST.",
+   "price": 999,
+   "per": "year",
+   "desc": "Exporters and suppliers to SEZ units can supply without paying IGST by furnishing a letter of undertaking in Form RFD-11, which saves waiting for a refund. It has to be filed for each financial year, ideally before the year's first export. We file it online and add the LUT reference to your export invoices.",
+   "docs": [
+    "GST portal login",
+    "Names and addresses of two witnesses",
+    "Authorised signatory details",
+    "IEC"
+   ]
+  },
+  {
+   "id": "gst-amend",
+   "cat": "gst",
+   "name": "GST registration amendment",
+   "blurb": "Change of name, address, partners, directors, business activity or contact details.",
+   "price": 1499,
+   "per": "one-time",
+   "desc": "Changes to core details, such as the legal or trade name, the principal or an additional place of business, or partners and directors, need an application in REG-14 within 15 days and approval by the officer. Non-core changes such as bank account, email or business activities are updated directly. We file the amendment with supporting documents and handle any clarification notice.",
+   "docs": [
+    "Proof of the changed detail (new rent agreement, board resolution or partnership deed)",
+    "ID and address proof of new partners or directors",
+    "GST portal login"
+   ]
+  },
+  {
+   "id": "gst-cancel",
+   "cat": "gst",
+   "name": "GST cancellation",
+   "blurb": "Surrender of GST registration and the final return, or revocation of a cancelled registration.",
+   "price": 2499,
+   "per": "one-time",
+   "desc": "A business that closes, is transferred or falls below the threshold can apply to cancel its registration in REG-16. Tax must be paid on stock and capital goods held on the date of cancellation, and a final return in GSTR-10 is due within three months of the cancellation order. If the department has cancelled your registration, we can apply for revocation in REG-21 after bringing returns up to date.",
+   "docs": [
+    "Reason and date of closure",
+    "Closing stock and capital goods with values",
+    "Status of pending returns",
+    "GST portal login"
+   ],
+   "steps": [
+    [
+     "Pending returns brought up to date",
+     "Week 1",
+     ""
+    ],
+    [
+     "REG-16 filed",
+     "Week 1–2",
+     "ARN"
+    ],
+    [
+     "Cancellation order issued",
+     "About 30 days",
+     "REG-19"
+    ],
+    [
+     "Final return GSTR-10 filed",
+     "Within 3 months of the order",
+     "ARN"
+    ]
+   ]
+  },
+  {
+   "id": "gst-notice",
+   "cat": "gst",
+   "name": "GST assessment and notice reply",
+   "blurb": "Replies to scrutiny, mismatch and show-cause notices, and representation in assessment.",
+   "price": 4999,
+   "per": "one-time",
+   "desc": "The department issues ASMT-10 notices for discrepancies in returns, DRC-01A intimations and DRC-01 show-cause notices under sections 73 and 74, often based on mismatches between GSTR-1, GSTR-3B, GSTR-2B and e-way bills. A complete, documented reply within the time allowed usually settles the matter or reduces the demand. We reconcile the figures, draft and file the reply in ASMT-11 or DRC-06, and attend personal hearings.",
+   "docs": [
+    "Copy of the notice",
+    "Returns for the period",
+    "Books of account",
+    "Invoices and e-way bills relied on",
+    "Any earlier replies or orders"
+   ],
+   "steps": [
+    [
+     "Notice read and exposure explained to you",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "Figures reconciled and evidence collected",
+     "Day 2–6",
+     ""
+    ],
+    [
+     "Reply drafted for your approval",
+     "Before the due date",
+     ""
+    ],
+    [
+     "Reply filed",
+     "Before the due date",
+     "Acknowledgement no."
+    ],
+    [
+     "Hearing attended and order tracked",
+     "As fixed",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "gst-appeal",
+   "cat": "gst",
+   "name": "GST appeals",
+   "blurb": "First appeals against GST orders, and appeals before the GST Appellate Tribunal.",
+   "price": 14999,
+   "per": "one-time",
+   "desc": "If an order raises a demand you disagree with, you can file a first appeal in APL-01 within three months of the order, after paying a pre-deposit of 10% of the disputed tax. A further appeal against the appellate authority's order lies to the GST Appellate Tribunal. We assess the merits, prepare the grounds of appeal and statement of facts, file the appeal and represent you at hearings.",
+   "docs": [
+    "Copy of the order and the show-cause notice",
+    "Replies filed earlier",
+    "Challans for tax and pre-deposit paid",
+    "Documents relied on"
+   ],
+   "steps": [
+    [
+     "Order reviewed and chances of success explained",
+     "Week 1",
+     ""
+    ],
+    [
+     "Grounds of appeal drafted for your approval",
+     "Week 2–3",
+     ""
+    ],
+    [
+     "Pre-deposit paid and APL-01 filed",
+     "Within 3 months of the order",
+     "ARN"
+    ],
+    [
+     "Hearings attended",
+     "As fixed",
+     ""
+    ],
+    [
+     "Appellate order received",
+     "Varies",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "dpr",
+   "cat": "proj",
+   "name": "Detailed project report",
+   "blurb": "Bank-ready project report with market, technical and financial analysis.",
+   "price": 7500,
+   "per": "one-time",
+   "desc": "Banks, investors and subsidy schemes ask for a detailed project report before funding a new unit or an expansion. Ours covers the promoters, market and demand, technical process and capacity, project cost and means of finance, and five to seven years of projected profit and loss, balance sheet and cash flow, with DSCR, break-even, IRR and payback. The figures sit in a model we can adjust when the bank asks for changes.",
+   "docs": [
+    "Profiles of the promoters",
+    "Quotations for machinery and civil work",
+    "Product details and planned capacity",
+    "Proposed loan and promoters' contribution",
+    "Past financial statements (existing businesses)"
+   ],
+   "steps": [
+    [
+     "Kick-off call and data list",
+     "Day 1",
+     ""
+    ],
+    [
+     "Assumptions agreed with you",
+     "Day 3–5",
+     ""
+    ],
+    [
+     "Draft report and financial model",
+     "Day 7–10",
+     ""
+    ],
+    [
+     "Revisions after your and the bank's comments",
+     "Day 10–14",
+     ""
+    ],
+    [
+     "Final report delivered",
+     "Day 14",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "cma",
+   "cat": "proj",
+   "name": "CMA data",
+   "blurb": "Credit monitoring arrangement data for new or renewed working capital and term loans.",
+   "price": 7999,
+   "per": "one-time",
+   "desc": "Banks assess working capital and term loans using CMA data: audited figures for the last two years, an estimate for the current year and projections for the next one to five years, set out in the standard operating statement, balance sheet analysis, current assets and liabilities, fund flow and ratio formats. We prepare the CMA so that the ratios the bank checks, such as current ratio, TOL/TNW and DSCR, are consistent and explained.",
+   "docs": [
+    "Audited financial statements for the last 2–3 years",
+    "Provisional figures for the current year",
+    "Stock and debtors statements",
+    "Existing loan sanction letters",
+    "Sales projections"
+   ]
+  },
+  {
+   "id": "subsidy",
+   "cat": "proj",
+   "name": "Government subsidy applications",
+   "blurb": "Applications under PMEGP, state industrial policies and other central and state schemes.",
+   "price": 9999,
+   "per": "one-time",
+   "desc": "Central and state governments offer capital subsidies, interest subvention, stamp duty refunds and electricity duty exemptions to new and expanding units, for example under PMEGP and each state's industrial or MSME policy. Eligibility depends on location, sector, the promoter's category and the investment. We identify the schemes that fit your project, prepare the application and project report, and follow up through sanction and claim.",
+   "docs": [
+    "Udyam registration",
+    "Project report",
+    "Land and building documents",
+    "Machinery invoices",
+    "Bank sanction letter",
+    "Category certificates of promoters, where relevant"
+   ]
+  },
+  {
+   "id": "esi-ret",
+   "cat": "esi",
+   "name": "ESI returns",
+   "blurb": "Monthly ESI contributions worked out, filed and paid by the 15th.",
+   "price": 999,
+   "per": "month",
+   "desc": "ESI contributions for each month are due by the 15th of the following month: 3.25% of wages from the employer and 0.75% from employees earning up to ₹21,000 a month. We work out contributions from your salary data, register new joiners, mark exits, generate and pay the challan, and keep the records you need for ESIC inspections.",
+   "docs": [
+    "Attendance and wages for the month",
+    "New joiners: Aadhaar, bank account, date of birth and nominee",
+    "Exits during the month with last working day"
+   ],
+   "steps": [
+    [
+     "Wages received",
+     "By the 5th",
+     ""
+    ],
+    [
+     "Contributions worked out and joiners registered",
+     "By the 10th",
+     ""
+    ],
+    [
+     "Challan generated and paid",
+     "By the 15th",
+     "Challan no."
+    ]
+   ]
+  },
+  {
+   "id": "epf-ret",
+   "cat": "esi",
+   "name": "EPF returns",
+   "blurb": "Monthly ECR filing and provident fund payment by the 15th.",
+   "price": 999,
+   "per": "month",
+   "desc": "Provident fund contributions are paid each month through the electronic challan-cum-return (ECR) by the 15th: 12% of basic wages and dearness allowance from the employee and 12% from the employer, part of which goes to the pension scheme. We prepare and file the ECR, create UANs for new joiners, process exits, and help employees with KYC and transfers.",
+   "docs": [
+    "Attendance and wages for the month",
+    "New joiners: Aadhaar, bank account, date of birth and nominee",
+    "Exits during the month with last working day"
+   ],
+   "steps": [
+    [
+     "Wages received",
+     "By the 5th",
+     ""
+    ],
+    [
+     "ECR prepared and UANs created",
+     "By the 10th",
+     ""
+    ],
+    [
+     "ECR filed and challan paid",
+     "By the 15th",
+     "TRRN"
+    ]
+   ]
+  },
+  {
+   "id": "roc-annual",
+   "cat": "mca",
+   "name": "Company annual filings",
+   "blurb": "AOC-4, MGT-7 or MGT-7A, DIR-3 KYC and the board and AGM paperwork for the year.",
+   "price": 10000,
+   "per": "year",
+   "gov": 1,
+   "desc": "Every company, even one with no business in the year, must file its financial statements in AOC-4 within 30 days of the AGM and its annual return in MGT-7 or MGT-7A within 60 days, and every director must complete DIR-3 KYC. Late filing costs ₹100 per form for each day of delay, and continued default can disqualify directors. We prepare the board's report, AGM notice and minutes, and file the forms after the audit.",
+   "docs": [
+    "Audited financial statements and auditor's report",
+    "Board's report",
+    "Shareholding list as at year end",
+    "Details of directors and any changes",
+    "Minutes of board meetings and the AGM"
+   ],
+   "steps": [
+    [
+     "Financial statements and auditor's report finalised",
+     "By August",
+     ""
+    ],
+    [
+     "AGM held",
+     "By 30 September",
+     ""
+    ],
+    [
+     "DIR-3 KYC for each director",
+     "By 30 September",
+     ""
+    ],
+    [
+     "AOC-4 filed",
+     "Within 30 days of the AGM",
+     "SRN"
+    ],
+    [
+     "MGT-7 / MGT-7A filed",
+     "Within 60 days of the AGM",
+     "SRN"
+    ]
+   ],
+   "plans": [
+    {
+     "n": "Small company",
+     "p": 10000,
+     "b": "year",
+     "f": 1,
+     "i": [
+      "AOC-4 and MGT-7A",
+      "DIR-3 KYC for 2 directors",
+      "Board and AGM minutes drafted",
+      "ITR-6"
+     ]
+    },
+    {
+     "n": "Small company with books",
+     "p": 34999,
+     "b": "year",
+     "i": [
+      "Everything in Small company",
+      "Monthly bookkeeping",
+      "Financial statements in Schedule III format",
+      "Statutory audit coordination"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xbrl",
+   "cat": "mca",
+   "name": "XBRL conversion for AOC-4",
+   "blurb": "Financial statements tagged in XBRL for companies that must file AOC-4 XBRL.",
+   "price": 5000,
+   "per": "year",
+   "desc": "Listed companies and their Indian subsidiaries, companies with paid-up capital of ₹5 crore or more, turnover of ₹100 crore or more, or those following Ind AS must file financial statements in XBRL. We tag the balance sheet, profit and loss account and notes in the MCA taxonomy, validate the file and prepare AOC-4 XBRL for filing.",
+   "docs": [
+    "Audited financial statements with notes",
+    "Auditor's report and CARO report",
+    "Board's report",
+    "Previous year's XBRL file, if any"
+   ]
+  },
+  {
+   "id": "llp-annual",
+   "cat": "mca",
+   "name": "LLP annual filings",
+   "blurb": "Form 11 annual return and Form 8 statement of accounts and solvency.",
+   "price": 5000,
+   "per": "year",
+   "gov": 1,
+   "desc": "Every LLP files Form 11, its annual return, by 30 May and Form 8, the statement of accounts and solvency, by 30 October, whether or not it did any business. Late fees run at ₹100 per form per day. We prepare the accounts, get Form 8 certified, and file both forms and the LLP's income tax return.",
+   "docs": [
+    "Financial statements",
+    "Partners' contributions and any changes",
+    "Bank statements for the year"
+   ],
+   "steps": [
+    [
+     "Form 11 filed",
+     "By 30 May",
+     "SRN"
+    ],
+    [
+     "Accounts prepared and certified",
+     "By September",
+     ""
+    ],
+    [
+     "Form 8 filed",
+     "By 30 October",
+     "SRN"
+    ],
+    [
+     "Income tax return filed",
+     "By the due date",
+     "Acknowledgement no."
+    ]
+   ]
+  },
+  {
+   "id": "dpt3-chg1",
+   "cat": "mca",
+   "name": "DPT-3 and CHG-1 filings",
+   "blurb": "Annual return of deposits, and registration of charges created on company assets.",
+   "price": 2999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "Every company other than a government company files DPT-3 by 30 June to report deposits, and money received that is not treated as a deposit (such as loans from directors), outstanding on 31 March. When a company borrows against its assets, the charge must be registered with the ROC in CHG-1 within 30 days of its creation, extendable to 60 days with additional fees; changes to and satisfaction of charges are also filed. We prepare and file both, with the auditor's certificate where needed.",
+   "docs": [
+    "Loan agreements and sanction letters",
+    "List of loans outstanding on 31 March",
+    "Auditor's certificate (for DPT-3 with deposits)",
+    "Deed of hypothecation or mortgage"
+   ]
+  },
+  {
+   "id": "address-change",
+   "cat": "mca",
+   "name": "Registered office change",
+   "blurb": "Moving a company's registered office within a city, to another city or to another state.",
+   "price": 4999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "A move within the same city needs a board resolution and Form INC-22 within 30 days. A move to another city in the same state also needs a special resolution of shareholders, and a move to another state needs approval from the Regional Director in INC-23, an amended MOA and newspaper advertisements. For LLPs the change is filed in Form 15. We work out the route, draft the resolutions and file every form.",
+   "docs": [
+    "Proof of the new office, the owner's NOC and a utility bill",
+    "Current MOA (for a change of state)",
+    "Dates of the board and general meetings"
+   ]
+  },
+  {
+   "id": "reg-office",
+   "cat": "mca",
+   "name": "Registered office for companies",
+   "blurb": "A registered office address for your company, with the documents MCA asks for, billed per year.",
+   "price": 24000,
+   "per": "year",
+   "desc": "Every company must have a registered office in India where official letters and notices can reach it, as section 12 of the Companies Act requires. We provide the address with a rent or leave and licence agreement, the owner's NOC and a recent utility bill, for incorporation or for filing INC-22 when you shift your office. Letters and notices received at the address are scanned and sent to you, and the address stays available for verification by the ROC or GST officers.",
+   "docs": [
+    "Certificate of incorporation, or the proposed company name",
+    "Company PAN, if already issued",
+    "PAN and Aadhaar of the directors",
+    "Board resolution approving the registered office"
+   ],
+   "steps": [
+    [
+     "KYC and company details checked",
+     "Day 1",
+     ""
+    ],
+    [
+     "Agreement drafted for your approval",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "Agreement signed, NOC and utility bill shared",
+     "Day 2–3",
+     "Address documents"
+    ],
+    [
+     "INC-22 filed, if the office is being shifted",
+     "Within 30 days",
+     "SRN"
+    ],
+    [
+     "Mail handling through the year",
+     "Ongoing",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "reg-office-director",
+   "cat": "mca",
+   "name": "Registered office with director services",
+   "blurb": "Registered office address and director services together for one yearly fee.",
+   "price": 30000,
+   "per": "year",
+   "desc": "For companies that need both an Indian registered office and director services, such as foreign-owned subsidiaries. You get everything in Registered office for companies, plus director services including an Indian resident director where section 149(3) of the Companies Act requires one, with board meetings, director KYC and statutory registers handled through the year.",
+   "docs": [
+    "Certificate of incorporation, MOA and AOA",
+    "Company PAN",
+    "PAN and Aadhaar or passport of the existing directors",
+    "Board resolution approving the registered office and the director's appointment",
+    "Scope and indemnity letter from the parent company, if foreign-owned"
+   ],
+   "steps": [
+    [
+     "KYC and company details checked",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "Office agreement and director appointment documents drafted",
+     "Day 2–4",
+     ""
+    ],
+    [
+     "Agreement signed, NOC and utility bill shared",
+     "Day 3–5",
+     "Address documents"
+    ],
+    [
+     "DIR-12 filed for the director, INC-22 if the office is shifted",
+     "Within 30 days",
+     "SRN"
+    ],
+    [
+     "Board meetings, KYC and registers through the year",
+     "Ongoing",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "moa-aoa",
+   "cat": "mca",
+   "name": "MOA and AOA amendment",
+   "blurb": "Change of objects, name, authorised capital or articles, with MGT-14 and related filings.",
+   "price": 4999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "Changing the company's main objects, name or articles needs a special resolution, and raising authorised capital an ordinary resolution, followed by filings with the ROC: MGT-14 within 30 days, SH-7 for capital increases and INC-24 for a name change. We draft the notices, resolutions and amended documents, and file the forms so that the new MOA and AOA appear on the MCA record.",
+   "docs": [
+    "Current MOA and AOA",
+    "The changes you want",
+    "Dates of the board and general meetings"
+   ]
+  },
+  {
+   "id": "closure",
+   "cat": "mca",
+   "name": "Company or LLP closure",
+   "blurb": "Striking off an inactive company (STK-2) or LLP (Form 24).",
+   "price": 9999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "A company that is not carrying on business and has no assets or liabilities can apply to the ROC to be struck off in Form STK-2, after closing its bank accounts and filing pending returns. An LLP applies in Form 24 after a year of inactivity. Directors give indemnities and affidavits, and the ROC publishes a public notice before striking off. We bring filings up to date, prepare the certified statement of accounts and declarations, and file the application.",
+   "docs": [
+    "Statement of accounts certified by a CA",
+    "Bank account closure letter",
+    "Indemnity bonds and affidavits from directors or partners",
+    "Status of pending ROC and tax filings"
+   ],
+   "steps": [
+    [
+     "Pending filings brought up to date",
+     "Weeks 1–3",
+     ""
+    ],
+    [
+     "Bank accounts closed and statement of accounts certified",
+     "Weeks 2–4",
+     ""
+    ],
+    [
+     "STK-2 or Form 24 filed",
+     "Week 4",
+     "SRN"
+    ],
+    [
+     "ROC public notice",
+     "After filing",
+     ""
+    ],
+    [
+     "Strike-off notice published",
+     "Usually 3–6 months",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "tm-file",
+   "cat": "tm",
+   "name": "Trademark search and application",
+   "blurb": "Search, class advice and application TM-A filed with the Trade Marks Registry.",
+   "price": 499,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "A registered trademark gives you exclusive rights to your brand name or logo for the goods or services in its class, and the right to use ®. We search the register for conflicting marks, advise on the right classes and file TM-A. The government fee is ₹4,500 per class for individuals, startups and small enterprises and ₹9,000 for others when filed online. You can use ™ from the day of filing.",
+   "docs": [
+    "Logo, if any",
+    "Applicant's name, address and ID proof",
+    "Udyam or DPIIT certificate, for the lower fee",
+    "Date of first use with proof, or \"proposed to be used\"",
+    "Power of attorney in TM-48 (we prepare it)"
+   ],
+   "steps": [
+    [
+     "Search report shared",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "TM-A filed",
+     "Day 2–3",
+     "Application no."
+    ],
+    [
+     "Examination by the registry",
+     "1–3 months",
+     ""
+    ],
+    [
+     "Advertised in the Trade Marks Journal",
+     "After acceptance",
+     ""
+    ],
+    [
+     "Registration certificate",
+     "About 4 months after advertisement",
+     "Registration no."
+    ]
+   ]
+  },
+  {
+   "id": "tm-objection",
+   "cat": "tm",
+   "name": "Trademark objection reply",
+   "blurb": "Reply to the examination report within 30 days.",
+   "price": 1500,
+   "per": "one-time",
+   "desc": "After examination the registry may object under section 9 (the mark is descriptive or not distinctive) or section 11 (it resembles an earlier mark). A reply must be filed within 30 days of the examination report, or the application can be treated as abandoned. We draft a reasoned reply with case law and evidence of use, file it, and represent you at the show-cause hearing if one is fixed.",
+   "docs": [
+    "Examination report",
+    "Evidence of use: invoices, advertisements, website",
+    "Any consent from earlier mark holders"
+   ]
+  },
+  {
+   "id": "tm-combo",
+   "cat": "tm",
+   "name": "Trademark application and objection reply combo",
+   "blurb": "Search, application and the reply to the examination report, at one fee.",
+   "price": 1500,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "Many applications receive an examination report raising objections. This combo covers the trademark search, the TM-A application and a reply to the examination report if one is issued, for one professional fee.",
+   "docs": [
+    "Brand name and logo",
+    "Applicant's PAN and address proof",
+    "Date the mark was first used, if already in use",
+    "Udyam certificate, if any, for the lower government fee"
+   ]
+  },
+  {
+   "id": "tm-opposition",
+   "cat": "tm",
+   "name": "Trademark opposition and opposition reply",
+   "blurb": "Opposing someone else's mark in the journal, or defending yours.",
+   "price": 2500,
+   "per": "one-time",
+   "desc": "Anyone can oppose a mark within four months of its advertisement in the Trade Marks Journal by filing Form TM-O. The applicant then has two months to file a counter-statement, after which both sides file evidence and the matter is heard. We act for either side, drafting the notice of opposition or the counter-statement, preparing evidence affidavits and arguing the hearing.",
+   "docs": [
+    "Journal extract of the opposed mark",
+    "Your registration or application details",
+    "Evidence of use and reputation"
+   ]
+  },
+  {
+   "id": "tm-rectification",
+   "cat": "tm",
+   "name": "Trademark rectification",
+   "blurb": "Cancelling or correcting a registered trademark on the register.",
+   "price": 14999,
+   "per": "one-time",
+   "desc": "A registered mark can be removed or corrected through a rectification application under section 47 (no use for five years) or section 57 (wrongly registered or wrongly remaining on the register), filed before the Registrar. It is used against marks that block your application or copy your brand. We review the grounds, gather evidence, and file and pursue the application.",
+   "docs": [
+    "Details of the registered mark you want removed",
+    "Evidence of your own earlier use",
+    "Market evidence of the other party's non-use, if relied on"
+   ]
+  },
+  {
+   "id": "tm-infringe",
+   "cat": "tm",
+   "name": "Trademark infringement legal notice",
+   "blurb": "Cease-and-desist notices to infringers, and replies to notices you receive.",
+   "price": 1800,
+   "per": "one-time",
+   "desc": "When another business uses a mark identical or deceptively similar to yours, a well-drafted legal notice is often enough to stop it. If you receive such a notice, an early, reasoned reply can avoid a suit. We assess the strength of the claim, draft the notice or reply, and advise on next steps such as marketplace takedowns or a civil suit through an advocate.",
+   "docs": [
+    "Your registration or application details",
+    "Evidence of the infringing use (photos, links, invoices)",
+    "The notice received, if replying"
+   ]
+  },
+  {
+   "id": "tm-renew",
+   "cat": "tm",
+   "name": "Trademark renewal",
+   "blurb": "TM-R renewal for another ten years.",
+   "price": 3499,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "A trademark registration lasts ten years and can be renewed indefinitely for ten years at a time in Form TM-R, filed in the year before expiry. A mark that lapses can be restored with a surcharge within a year after expiry; after that it is removed from the register. We track the renewal date and file on time.",
+   "docs": [
+    "Registration certificate or number",
+    "Applicant's current name and address",
+    "Power of attorney in TM-48 (we prepare it)"
+   ]
+  },
+  {
+   "id": "pt-ret",
+   "cat": "pt",
+   "name": "Professional tax returns",
+   "blurb": "Monthly or annual professional tax returns and payments for employers and enrolled persons.",
+   "price": 799,
+   "per": "month",
+   "desc": "Employers deduct professional tax from salaries at state-set slabs (up to ₹2,500 a year per person) and pay it with returns that are monthly or annual depending on the state and the amount of tax. In Maharashtra, for example, employers whose tax for the previous year exceeded ₹50,000 file monthly and others once a year. Enrolled businesses and directors also pay their own yearly tax. We work out, pay and file, and keep the challans in your portal.",
+   "docs": [
+    "Monthly salary register",
+    "PTRC and PTEC numbers, or your state's equivalents",
+    "State portal login"
+   ],
+   "steps": [
+    [
+     "Salary register received",
+     "By the 5th",
+     ""
+    ],
+    [
+     "Tax worked out by slab",
+     "By the 15th",
+     ""
+    ],
+    [
+     "Paid and return filed",
+     "By the state due date",
+     "Challan no."
+    ]
+   ]
+  },
+  {
+   "id": "itr-ind",
+   "cat": "it",
+   "name": "ITR filing for individuals",
+   "blurb": "Return prepared from Form 16, AIS and your proofs, then filed and e-verified.",
+   "price": 1499,
+   "per": "year",
+   "desc": "Individuals and HUFs file ITR-1, 2, 3 or 4 depending on their sources of income, by 31 July for most people and by 31 October when a tax audit applies. We download your AIS and Form 26AS and match them with your documents so nothing is missed, compare the old and new tax regimes, and file and e-verify the return after you approve the computation.",
+   "docs": [
+    "Form 16 from each employer",
+    "Capital gains statements from brokers and mutual funds",
+    "Rent receipts and home loan certificate",
+    "Investment and insurance proofs (80C, 80D)",
+    "Bank interest certificates"
+   ],
+   "steps": [
+    [
+     "Documents collected",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "Income matched with AIS and Form 26AS",
+     "Day 2–3",
+     ""
+    ],
+    [
+     "Computation shared for your approval, old vs new regime",
+     "Day 3–4",
+     ""
+    ],
+    [
+     "Return filed",
+     "Day 4–5",
+     "Acknowledgement no."
+    ],
+    [
+     "Return e-verified",
+     "Same day",
+     ""
+    ]
+   ],
+   "plans": [
+    {
+     "n": "Salary and house property",
+     "p": 1499,
+     "b": "year",
+     "i": [
+      "ITR-1 or ITR-2",
+      "Old vs new regime comparison",
+      "E-verification"
+     ]
+    },
+    {
+     "n": "Capital gains or foreign income",
+     "p": 3999,
+     "b": "year",
+     "f": 1,
+     "i": [
+      "Shares, mutual funds and property gains",
+      "Foreign assets (Schedule FA)",
+      "Form 67 for foreign tax credit"
+     ]
+    },
+    {
+     "n": "Year-round tax care",
+     "p": 7999,
+     "b": "year",
+     "i": [
+      "Everything in Capital gains",
+      "Advance tax worked out each quarter",
+      "Replies to income tax notices",
+      "Rectification under section 154"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "itr-biz",
+   "cat": "it",
+   "name": "ITR filing for businesses",
+   "blurb": "ITR-3, ITR-4, ITR-5 or ITR-6 with computation of business income.",
+   "price": 3000,
+   "per": "year",
+   "desc": "Proprietors file ITR-3, or ITR-4 under presumptive taxation (sections 44AD and 44ADA); firms, LLPs and AOPs file ITR-5; companies file ITR-6. We compute business income from your books, claim depreciation and allowable deductions, account for TDS, TCS and advance tax, and file. Where turnover crosses the tax audit limits, the return follows the audit report in Form 3CD.",
+   "docs": [
+    "Financial statements or books of account",
+    "Bank statements",
+    "TDS certificates and Form 26AS",
+    "Fixed asset register",
+    "Advance tax challans",
+    "GST returns for the year"
+   ]
+  },
+  {
+   "id": "itr-npo",
+   "cat": "it",
+   "name": "ITR filing for NPOs",
+   "blurb": "ITR-7 for trusts, societies and section 8 companies, with the Form 10B audit report.",
+   "price": 9999,
+   "per": "year",
+   "desc": "Charitable trusts, societies and section 8 companies registered under section 12AB, and other exempt institutions, file ITR-7. To keep the exemption they must apply 85% of their income to their objects or accumulate it using Form 10, have their accounts audited in Form 10B or 10BB before the return, and, if registered under section 80G, file Form 10BD for donations received. We prepare the computation of income applied, coordinate the audit and file every form.",
+   "docs": [
+    "Audited accounts",
+    "12AB and 80G registration certificates",
+    "Donation records with donors' PAN",
+    "Details of how funds were applied",
+    "Corpus donations received"
+   ]
+  },
+  {
+   "id": "15cb",
+   "cat": "it",
+   "name": "Form 15CA and 15CB",
+   "blurb": "CA certificate and online form for payments to non-residents.",
+   "price": 2999,
+   "per": "one-time",
+   "desc": "Before money is sent abroad, other than for exempt purposes, the payer files Form 15CA online; for taxable payments above ₹5 lakh in a year it also needs Form 15CB from a chartered accountant, certifying the nature of the payment and the tax deducted under the relevant tax treaty. We examine the invoice and agreement, apply the treaty rate, issue 15CB and file 15CA so your bank can process the remittance.",
+   "docs": [
+    "Invoice",
+    "Agreement with the overseas party",
+    "Recipient's tax residency certificate and Form 10F",
+    "No-permanent-establishment declaration, where relevant"
+   ]
+  },
+  {
+   "id": "tan",
+   "cat": "it",
+   "name": "TDS registration (TAN)",
+   "blurb": "Tax deduction account number for anyone who must deduct or collect tax.",
+   "price": 999,
+   "per": "one-time",
+   "gov": 1,
+   "desc": "Anyone who deducts or collects tax at source, for example on salaries, rent, contracts or professional fees, must obtain a 10-character TAN and quote it on every challan, return and certificate. We apply in Form 49B and then register the TAN on the TRACES portal so that certificates can be downloaded.",
+   "docs": [
+    "PAN of the deductor",
+    "Address proof",
+    "Details of the person responsible for deduction"
+   ]
+  },
+  {
+   "id": "tds-return",
+   "cat": "it",
+   "name": "TDS returns filing",
+   "blurb": "Quarterly 24Q, 26Q, 27Q and 27EQ returns.",
+   "price": 1000,
+   "per": "quarter",
+   "desc": "TDS deducted each month is paid by the 7th of the next month (30 April for March), and quarterly returns are due by 31 July, 31 October, 31 January and 31 May: 24Q for salaries, 26Q for other residents, 27Q for non-residents and 27EQ for TCS. Late returns cost ₹200 a day. We reconcile deductions with challans and PANs, file the returns and clear defaults raised on TRACES.",
+   "docs": [
+    "Details of payments and tax deducted",
+    "Challans paid",
+    "PANs of deductees",
+    "Salary details (for 24Q)"
+   ]
+  },
+  {
+   "id": "tds-cert",
+   "cat": "it",
+   "name": "TDS certificates",
+   "blurb": "Form 16 for employees and Form 16A for vendors, downloaded from TRACES.",
+   "price": 999,
+   "per": "quarter",
+   "desc": "Deductors must give employees Form 16 by 15 June each year and other deductees Form 16A within 15 days of each quarterly return's due date. The certificates must be generated from TRACES so they match the returns. We download them, sign them digitally, send them to your employees and vendors, and handle requests for corrections.",
+   "docs": [
+    "TRACES login",
+    "Email addresses of employees and vendors"
+   ]
+  },
+  {
+   "id": "it-notice",
+   "cat": "it",
+   "name": "Income tax notice reply",
+   "blurb": "Replies to intimations and notices under sections 139(9), 143(1), 142(1), 148 and others.",
+   "price": 2999,
+   "per": "one-time",
+   "desc": "Notices range from a defective-return notice under section 139(9) and adjustments in a 143(1) intimation to requests for information under section 142(1) and reopening of past years under section 148. Each has its own time limit, and most are answered online through e-proceedings. We read the notice, work out what the department is questioning, prepare the reply with evidence and file it, or file a rectification or revised return where that is the better route.",
+   "docs": [
+    "Copy of the notice",
+    "Return and computation for the year",
+    "Documents supporting the questioned items"
+   ],
+   "steps": [
+    [
+     "Notice read and exposure explained to you",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "Figures reconciled and evidence collected",
+     "Day 2–6",
+     ""
+    ],
+    [
+     "Reply drafted for your approval",
+     "Before the due date",
+     ""
+    ],
+    [
+     "Reply filed",
+     "Before the due date",
+     "Acknowledgement no."
+    ],
+    [
+     "Hearing attended and order tracked",
+     "As fixed",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "it-assess",
+   "cat": "it",
+   "name": "Income tax assessments",
+   "blurb": "Representation in scrutiny and reassessment proceedings, through to the order.",
+   "price": 24999,
+   "per": "one-time",
+   "desc": "In a scrutiny assessment under section 143(3) or a reassessment under section 147, the department examines a return in depth, mostly through faceless proceedings. Organised submissions at each stage reduce additions and penalties. We prepare the submissions and paper books, respond to each notice and show-cause notice, ask for video hearings where useful, and advise on appeal if the order goes against you.",
+   "docs": [
+    "All notices received",
+    "Return, computation and audited accounts for the year",
+    "Bank statements and ledgers for questioned items",
+    "Agreements and confirmations from parties"
+   ],
+   "steps": [
+    [
+     "Notice read and exposure explained to you",
+     "Day 1–2",
+     ""
+    ],
+    [
+     "Figures reconciled and evidence collected",
+     "Day 2–6",
+     ""
+    ],
+    [
+     "Reply drafted for your approval",
+     "Before the due date",
+     ""
+    ],
+    [
+     "Reply filed",
+     "Before the due date",
+     "Acknowledgement no."
+    ],
+    [
+     "Hearing attended and order tracked",
+     "As fixed",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "consult",
+   "cat": "adv",
+   "name": "Tax and accounting experts",
+   "blurb": "One hour with a tax and accounting expert, with written notes afterwards.",
+   "price": 999,
+   "per": "one-time",
+   "desc": "Book an hour with a tax and accounting expert to talk through a tax question, the right business structure, a notice you have received or a transaction you are planning. You get written notes of the advice afterwards, and the fee is adjusted if you then engage us for the work.",
+   "docs": [
+    "A short note of your question",
+    "Any documents or notices involved"
+   ],
+   "steps": [
+    [
+     "Slot booked",
+     "Same day",
+     ""
+    ],
+    [
+     "Documents reviewed before the call",
+     "Before the call",
+     ""
+    ],
+    [
+     "One-hour video or phone call",
+     "As booked",
+     ""
+    ],
+    [
+     "Written notes sent",
+     "Within 2 working days",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "labour-consult",
+   "cat": "adv",
+   "name": "Labour law consultancy",
+   "blurb": "Advice on the labour codes, PF, ESI, gratuity, bonus, contract labour and HR policies.",
+   "price": 2999,
+   "per": "one-time",
+   "desc": "The four labour codes on wages, industrial relations, social security and occupational safety, together with state rules, set out what employers must pay, record and file. We review your salary structures, contractor arrangements and registers, explain which laws and returns apply to you, and help draft HR policies and appointment letters that comply.",
+   "docs": [
+    "Salary structure and headcount",
+    "Contractor agreements",
+    "Current registrations (PF, ESI, shop licence)",
+    "Existing HR policies"
+   ],
+   "steps": [
+    [
+     "Questions and documents received",
+     "Day 1",
+     ""
+    ],
+    [
+     "Review of structures and registers",
+     "Day 2–5",
+     ""
+    ],
+    [
+     "Advice call",
+     "Day 5",
+     ""
+    ],
+    [
+     "Written recommendations",
+     "Day 7",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "legal-consult",
+   "cat": "adv",
+   "name": "Legal consultancy",
+   "blurb": "Business agreements, deeds and replies to legal notices.",
+   "price": 2999,
+   "per": "one-time",
+   "desc": "We review and draft everyday business documents such as partnership and LLP agreements, shareholder and founder agreements, service and vendor contracts, NDAs and rent agreements, and replies to legal notices. Where a matter needs court representation, we work with an advocate and keep the documents and timelines in one place.",
+   "docs": [
+    "The draft or notice to be reviewed",
+    "Background and the outcome you want"
+   ],
+   "steps": [
+    [
+     "Brief received",
+     "Day 1",
+     ""
+    ],
+    [
+     "Draft or review prepared",
+     "Day 3–5",
+     ""
+    ],
+    [
+     "Discussion and revisions",
+     "Day 5–7",
+     ""
+    ],
+    [
+     "Final document",
+     "Day 7",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "bookkeeping",
+   "cat": "acc",
+   "name": "Bookkeeping",
+   "blurb": "Vouchers, ledgers and monthly MIS kept for you by a named accountant.",
+   "price": 3999,
+   "per": "month",
+   "desc": "A named accountant records your sales, purchases, expenses, payroll and bank transactions every month, in your Tally or in our system, and sends a profit and loss summary, receivables and payables ageing, and your GST and TDS figures. Clean monthly books make GST returns, tax audits and loan applications quicker and cheaper.",
+   "docs": [
+    "Sales and purchase invoices",
+    "Expense bills",
+    "Bank statements",
+    "Payroll summary"
+   ]
+  },
+  {
+   "id": "bank-reco",
+   "cat": "acc",
+   "name": "Bank reconciliation",
+   "blurb": "Statements imported and matched with your books every month, with a reconciliation statement.",
+   "price": 1999,
+   "per": "month",
+   "desc": "Upload your bank statement in CSV or Excel each month. Our system reads each bank's format, matches transactions with your books by amount, date, cheque number and UTR, and flags what is missing on either side. You get a bank reconciliation statement showing uncleared cheques and the entries still to be passed.",
+   "docs": [
+    "Bank statements in CSV or Excel",
+    "Access to your books or a ledger export"
+   ]
+  },
+  {
+   "id": "fin-stmt",
+   "cat": "acc",
+   "name": "Financial statements",
+   "blurb": "Balance sheet, profit and loss and notes in Schedule III format.",
+   "price": 9999,
+   "per": "year",
+   "desc": "Year-end balance sheet, profit and loss account, cash flow statement and notes in the Schedule III format of the Companies Act, prepared from your books or trial balance and ready for audit, bank submission or the income tax return.",
+   "docs": [
+    "Trial balance or books of account",
+    "Fixed asset register",
+    "Confirmations of loans and major balances",
+    "Closing stock statement"
+   ]
+  },
+  {
+   "id": "networth",
+   "cat": "cert",
+   "name": "Net worth certificate",
+   "blurb": "For visas, tenders and bank loans, issued with a UDIN.",
+   "price": 2999,
+   "per": "one-time",
+   "desc": "A certificate of the net worth of an individual or business on a given date, prepared from bank statements, investments, property valuations and loans. It is commonly needed for visas, tenders and bank loans. Every certificate carries a UDIN generated on the ICAI portal, so the recipient can verify it.",
+   "docs": [
+    "Bank statements and fixed deposit certificates",
+    "Mutual fund and share holding statements",
+    "Property documents and a valuation report",
+    "Loan statements"
+   ]
+  },
+  {
+   "id": "turnover",
+   "cat": "cert",
+   "name": "Turnover certificate",
+   "blurb": "Turnover for the years you need, certified from audited accounts.",
+   "price": 2499,
+   "per": "one-time",
+   "desc": "Certifies turnover for the years required, from audited accounts and GST returns, for tenders, bank loans or government schemes. Issued with a UDIN.",
+   "docs": [
+    "Audited financial statements for the years needed",
+    "GST returns for the same years",
+    "Format required by the recipient, if any"
+   ]
+  },
+  {
+   "id": "utilisation",
+   "cat": "cert",
+   "name": "Fund utilisation certificate",
+   "blurb": "For grants, loans and CSR funds, issued with a UDIN.",
+   "price": 4999,
+   "per": "one-time",
+   "desc": "Certifies that money received under a grant, loan, CSR project or government scheme was spent for the stated purpose, based on an examination of books and vouchers. Issued with a UDIN in the format the funding body asks for.",
+   "docs": [
+    "Sanction letter and terms of the funding",
+    "Books of account and vouchers for the spending",
+    "Bank statement of the funded account",
+    "Format required by the funding body"
+   ]
+  }
+ ],
+ "EXPERTS": [
+  {
+   "id": "ca",
+   "n": "Chartered accountant",
+   "i": "CA",
+   "h": 215,
+   "d": "GST, income tax, TDS, accounts, audits, project reports and certificates"
+  },
+  {
+   "id": "cs",
+   "n": "Company secretary",
+   "i": "CS",
+   "h": 262,
+   "d": "Company and LLP registration, MCA filings, directors and registered office"
+  },
+  {
+   "id": "labour",
+   "n": "Labour law expert",
+   "i": "LL",
+   "h": 330,
+   "d": "ESI, EPF, professional tax, payroll, gratuity, bonus and labour codes"
+  },
+  {
+   "id": "legal",
+   "n": "Legal expert",
+   "i": "LE",
+   "h": 40,
+   "d": "Trademarks, oppositions, infringement and legal notices, contracts"
+  }
+ ],
+ "CAT_EX": {
+  "start": "cs",
+  "reg": "cs",
+  "gst": "ca",
+  "proj": "ca",
+  "esi": "labour",
+  "mca": "cs",
+  "tm": "legal",
+  "pt": "labour",
+  "it": "ca",
+  "acc": "ca",
+  "cert": "ca",
+  "adv": "ca"
+ },
+ "SVC_EX": {
+  "labour-consult": "labour",
+  "legal-consult": "legal"
+ },
+ "FIRM": {
+  "n": "Athervin",
+  "addr": "Office 4, Riverside Court, Baner Road, Pune 411045, Maharashtra",
+  "st": "27",
+  "pan": "AAZFA4821K",
+  "email": "accounts@athervin.example",
+  "ph": "020 5555 0142",
+  "bank": "HDFC Bank, current account 50200012345678, IFSC HDFC0001234",
+  "gst": "27AAZFA4821K1ZX"
+ }
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Athervin daily backup at 2:40 am India time
+
+[Timer]
+OnCalendar=*-*-* 02:40:00 Asia/Kolkata
+Persistent=true
+
+[Install]
+WantedBy=timers.target

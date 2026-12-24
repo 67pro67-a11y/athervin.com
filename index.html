@@ -449,18 +449,19 @@ body.ongw{background:#eef1f6}
 <div class="srch" id="srch" aria-hidden="true"><div class="box" role="dialog" aria-label="Search"><input id="sq" type="search" placeholder="Search services, forms or due dates" autocomplete="off"><div id="sres"></div><p class="small mut" style="margin:8px 6px 0">↑ ↓ to move · Enter to open · Esc to close</p></div></div>
 <main id="v"></main>
 <footer><div class="wrap cols">
-  <div><h3>Athervin</h3><p>Tax and compliance experts<br>Office 4, Riverside Court, Baner Road, Pune 411045<br>Phone 020 5555 0142<br>hello@athervin.example</p></div>
+  <div><h3>Athervin</h3><p id="ffirm">Tax and compliance experts<br>Office 4, Riverside Court, Baner Road, Pune 411045<br>Phone 020 5555 0142<br>hello@athervin.example</p></div>
   <div><h3>Services</h3><a href="#services">All services</a><a href="#svc-gst-returns">GST return filing</a><a href="#svc-roc-annual">Company annual compliance</a><a href="#svc-itr-ind">Income tax return</a><a href="#svc-networth">CA certificates</a></div>
   <div><h3>Clients</h3><a href="#calendar">Compliance calendar</a><a href="#login" id="fclient">Login</a><a href="#pay">Pay online</a><a href="#contact">Contact</a></div>
-  <div><h3>Firm</h3><a href="#admin" id="fadmin">Admin Login</a><p class="small" style="opacity:.75;margin-top:8px">Data stored on servers in Mumbai (AWS ap-south-1).</p></div>
+  <div><h3>Firm</h3><a href="#admin" id="fadmin">Admin Login</a><p class="small" style="opacity:.75;margin-top:8px">Data stored on servers in India.</p></div>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 const SHOW_PRICES=true;
+let LIVE=false; /* the server turns this on and adds live.js; in the preview it stays off */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inr=n=>{const v=Math.round(n*100)/100;return '₹'+v.toLocaleString('en-IN',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -485,7 +486,7 @@ function baseDues(y,m){
   const yr={3:[[30,'GSTR-4 annual return','Composition dealers']],4:[[30,'LLP Form 11 annual return','LLPs'],[31,'Income tax: SFT Form 61A','Banks, registrars and specified entities']],5:[[15,'Income tax: Form 16 to employees','Employers who deduct TDS on salary']],6:[[31,'Income tax return (non-audit)','Individuals and firms']],8:[[30,'Tax audit report','Businesses under tax audit'],[30,'DIR-3 KYC','Directors'],[30,'Company AGM (last date)','Companies']],9:[[14,'ADT-1 auditor appointment','Companies'],[30,'AOC-4 financial statements','Companies'],[30,'LLP Form 8','LLPs'],[31,'Income tax return (audit cases)','Audited businesses'],[31,'Income tax: Form 3CEB transfer pricing report','Businesses with international transactions']],10:[[29,'MGT-7 / MGT-7A annual return','Companies'],[30,'Income tax: ITR for transfer pricing cases','Businesses with international transactions']],11:[[31,'GSTR-9 / 9C annual return','GST registered businesses'],[31,'Belated and revised ITR','Taxpayers']]};
   (yr[m]||[]).forEach(r=>a(...r));
   L.forEach(x=>{if(!/^PF and ESI/.test(x.t))return;const d0=x.d;let why='';
-    for(;;){const dt=new Date(y,m,x.d),h=HOLI[(m+1)+'-'+x.d];if(h){why=why||h}else if(dt.getDay()===0){why=why||'Sunday'}else break;x.d++}
+    for(;;){const dt=new Date(y,m,x.d),h=HOLI[y+'-'+(m+1)+'-'+x.d]||HOLI[(m+1)+'-'+x.d];if(h){why=why||h}else if(dt.getDay()===0){why=why||'Sunday'}else break;x.d++}
     if(x.d!==d0)x.w+=' · '+d0+' '+MON[m]+' is '+(why==='Sunday'?'a Sunday':why)+', so due the next working day'});
   return L.sort((p,q)=>p.d-q.d);
 }
@@ -869,7 +870,7 @@ let TASKS=[
 ].map((r,i)=>({id:i+1,c:r[0],s:r[1],per:r[2],due:r[3],st:r[4],a:r[5],r:r[6]}));
 const ENG=[['SAF',['GSTR-1','GSTR-3B','PF and ESI','TDS deposit'],'FS'],['KVT',['GSTR-1','GSTR-3B'],'FS'],['NHH',['GSTR-1','GSTR-3B','Payroll'],'RV'],['LMN',['Bookkeeping'],'FS'],['VRD',['Bank reconciliation'],'FS']];
 const RULE={'GSTR-1':11,'GSTR-3B':20,'PF and ESI':15,'TDS deposit':7,'Payroll':1,'Bookkeeping':10,'Bank reconciliation':8};
-let genMonth=11;
+let genMonth=11,genY=2026;
 let staffFilter='all';
 
 /* invoices: [no, client, date, service, fee, govt, received, tds] */
@@ -922,11 +923,11 @@ function nextNo(t,date){const fy=fyOf(date),pre=(t==='CN'?'CN/':'INV/')+fy+'/';c
 function paper(d){const cn=d.t==='CN',o=cn?docBy(d.ref):null,reg=!!d.gstin,s=cn?null:status(d);
   const rows=d.lines.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.d)}</td><td>${esc(l.sac)}</td><td class="num">${inr2(r2(l.amt))}</td></tr>`).join('');
   const taxRows=d.intra?`<tr><td>CGST @ 9%</td><td class="num">${inr2(d.cgst)}</td></tr><tr><td>SGST @ 9%</td><td class="num">${inr2(d.sgst)}</td></tr>`:`<tr><td>IGST @ 18%</td><td class="num">${inr2(d.igst)}</td></tr>`;
-  return `<article class="paper" id="paper"><div class="ph"><div><div class="pbrand"><span class="mark">A</span><b>${FIRM.n}</b></div><p>${FIRM.addr}<br>GSTIN ${FIRM.gst} · PAN ${FIRM.pan}<br>${FIRM.email} · ${FIRM.ph}</p></div><div class="pt"><h2>${cn?'Credit note':'Tax invoice'}</h2><p class="small">${cn?'Issued under section 34 of the CGST Act':'Original for recipient'}</p></div></div>
+  return `<article class="paper" id="paper"><div class="ph"><div><div class="pbrand"><span class="mark">A</span><b>${FIRM.n}</b></div><p>${esc(FIRM.addr)}<br>GSTIN ${FIRM.gst} · PAN ${FIRM.pan}<br>${FIRM.email} · ${FIRM.ph}</p></div><div class="pt"><h2>${cn?'Credit note':'Tax invoice'}</h2><p class="small">${cn?'Issued under section 34 of the CGST Act':'Original for recipient'}</p></div></div>
   <div class="pgrid"><div><span class="pl">${cn?'Issued to':'Bill to'}</span><b>${esc(d.name)}</b><br>${esc(d.addr||'')}<br>${reg?'GSTIN '+d.gstin:'Unregistered under GST'}<br>State: ${STATES[d.pos]} (${d.pos})</div>
    <div><table class="pmeta"><tr><td>${cn?'Credit note no.':'Invoice no.'}</td><td><b>${d.no}</b></td></tr><tr><td>Date</td><td>${fd(d.d)}</td></tr>${cn?`<tr><td>Against invoice</td><td>${d.ref}, ${fd(o.d)}</td></tr><tr><td>Reason</td><td>${esc(d.reason)}</td></tr>`:''}<tr><td>Place of supply</td><td>${STATES[d.pos]} (${d.pos})</td></tr><tr><td>Reverse charge</td><td>No</td></tr></table></div></div>
   <table class="plines"><thead><tr><th>#</th><th>Description of service</th><th>SAC</th><th class="num">Taxable value</th></tr></thead><tbody>${rows}</tbody></table>
-  <div class="ptot"><div class="pwords"><span class="pl">Amount in words</span>${amtWords(d.total)}${!cn?`<p class="small" style="margin-top:12px"><span class="pl">Pay to</span>${FIRM.bank}<br>Or pay online: athervin.example/pay, invoice ${d.no}</p>`:''}</div>
+  <div class="ptot"><div class="pwords"><span class="pl">Amount in words</span>${amtWords(d.total)}${!cn?`<p class="small" style="margin-top:12px"><span class="pl">Pay to</span>${esc(FIRM.bank)}${LIVE?'':`<br>Or pay online: athervin.example/pay, invoice ${d.no}`}</p>`:''}</div>
    <table><tr><td>Taxable value</td><td class="num">${inr2(d.taxable)}</td></tr>${taxRows}${d.gov?`<tr><td>${esc(d.govd||'Government fees paid on your behalf')}<br><span class="small">Reimbursement as pure agent, not part of taxable value</span></td><td class="num">${inr2(d.gov)}</td></tr>`:''}${d.round?`<tr><td>Round off</td><td class="num">${inr2(d.round)}</td></tr>`:''}<tr class="pgt"><td>${cn?'Total credit':'Total'}</td><td class="num">${inr2(d.total)}</td></tr>${s&&(s.paid||s.cr)?`${s.cr?`<tr><td>Credit notes</td><td class="num">−${inr2(s.cr)}</td></tr>`:''}${s.paid?`<tr><td>Received</td><td class="num">−${inr2(s.paid)}</td></tr>`:''}<tr class="pgt"><td>Balance due</td><td class="num">${inr2(s.due)}</td></tr>`:''}</table></div>
   <div class="pf"><p class="small">Tax is not payable on reverse charge. ${cn?'The GST shown is reduced from our output tax; please reverse the matching input tax credit, if claimed.':'Please quote the invoice number with your payment.'} This is a computer-generated document.</p><div class="psign">For ${FIRM.n}<br><br><br>Authorised signatory</div></div></article>`}
 
@@ -980,7 +981,7 @@ function docPdf(d){const cn=d.t==='CN',o=cn?docBy(d.ref):null,s=cn?null:status(d
   D.need(T.length*16+90);const ty=D.y;let yy=ty;
   T.forEach(([k,v,n,b])=>{if(b){D.line(330,yy+11,W-M,yy+11,.8,'ink')}const L=pdfWrap(k,150,9,!!b);L.forEach((l,i)=>D.text(336,yy-i*11,l,9,!!b));D.text(W-M-6,yy,v,b?10.5:9,!!b,'r');yy-=L.length*11;if(n){D.text(336,yy,n,7.5,false,'l','mut');yy-=10}yy-=6});
   let wy=ty;D.text(M,wy,'AMOUNT IN WORDS',7.5,true,'l','mut');wy-=13;pdfWrap(amtWords(d.total),265,9.5,true).forEach(l=>{D.text(M,wy,l,9.5,true);wy-=12});
-  if(!cn){wy-=8;D.text(M,wy,'PAY TO',7.5,true,'l','mut');wy-=13;pdfWrap(FIRM.bank,265,9).forEach(l=>{D.text(M,wy,l,9);wy-=11.5});pdfWrap('Or pay online: athervin.example/pay, invoice '+d.no,265,9).forEach(l=>{D.text(M,wy,l,9,false,'l','acc');wy-=11.5})}
+  if(!cn){wy-=8;D.text(M,wy,'PAY TO',7.5,true,'l','mut');wy-=13;pdfWrap(FIRM.bank,265,9).forEach(l=>{D.text(M,wy,l,9);wy-=11.5});(LIVE?[]:pdfWrap('Or pay online: athervin.example/pay, invoice '+d.no,265,9)).forEach(l=>{D.text(M,wy,l,9,false,'l','acc');wy-=11.5})}
   D.y=Math.min(yy,wy)-26;D.need(80);
   pdfWrap('Tax is not payable on reverse charge. '+(cn?'The GST shown is reduced from our output tax; please reverse the matching input tax credit, if claimed.':'Please quote the invoice number with your payment.')+' This is a computer-generated document.',300,8).forEach(l=>{D.text(M,D.y,l,8,false,'l','mut');D.y-=10.5});
   D.text(W-M,D.y+10,'For '+FIRM.n,9.5,true,'r');D.text(W-M,D.y-34,'Authorised signatory',8.5,false,'r','mut');
@@ -996,7 +997,7 @@ function orderPdf(o){const c=cl(o.c),x=partyOf(o.c),sv=SV.find(s=>s.id===o.s),D=
   [x.addr,x.gstin?'GSTIN '+x.gstin:'Unregistered under GST','State: '+STATES[x.pos]+' ('+x.pos+')',x.email].filter(Boolean).forEach(t=>pdfWrap(t,250,9).forEach(l=>{D.text(M,y,l,9);y-=11.5}));
   D.y=top;const ky=pdfKV(D,330,[['Order no.',o.no],['Order date',fd(o.d)],['Status',o.st],['Your manager',STAFF[c.m]]],95,130);
   D.y=Math.min(y,ky)-60;
-  D.rect(M,D.y-8,W-2*M,58);D.text(M+12,D.y+30,'SERVICE',7.5,true,'l','mut');D.text(M+12,D.y+16,sv?sv.name:o.s,12,true);D.text(M+12,D.y+2,'Plan: '+o.plan+' · '+o.term,9,false,'l','mut');
+  D.rect(M,D.y-8,W-2*M,58);D.text(M+12,D.y+30,'SERVICE',7.5,true,'l','mut');D.text(M+12,D.y+16,sv?sv.name:(o.sn||o.s),12,true);D.text(M+12,D.y+2,'Plan: '+o.plan+' · '+o.term,9,false,'l','mut');
   D.text(W-M-12,D.y+30,'FEE',7.5,true,'r','mut');D.text(W-M-12,D.y+14,inr2(o.fee),14,true,'r');D.text(W-M-12,D.y+1,(o.per==='one-time'?'one-time':'per '+o.per)+' + GST at 18%',8.5,false,'r','mut');
   D.y-=34;D.text(M,D.y,'WHAT IS INCLUDED',7.5,true,'l','mut');D.y-=14;
   orderScope(o).forEach(t=>{const L=pdfWrap(t,470,9.5);D.need(L.length*12+4);D.text(M+4,D.y,'•',9.5);L.forEach((l,k)=>D.text(M+16,D.y-k*12,l,9.5));D.y-=L.length*12+3});
@@ -1019,7 +1020,7 @@ function staffGst(){const D=GDOC.filter(d=>inPeriod(d.d,gp)&&(gt==='all'||d.t===
    <div class="row" style="margin:6px 0 14px"><label class="inl">Period<select id="gp">${periods().map(p=>`<option value="${p[0]}" ${p[0]===gp?'selected':''}>${p[1]}</option>`).join('')}</select></label><label class="inl">Show<select id="gt"><option value="all">Invoices and credit notes</option><option value="INV" ${gt==='INV'?'selected':''}>Tax invoices</option><option value="CN" ${gt==='CN'?'selected':''}>Credit notes</option></select></label></div>
    <div class="figs"><div><b>${inr(sg('taxable'))}</b><span class="small">Taxable value, net of credit notes</span></div><div><b>${inr(r2(sg('cgst')+sg('sgst')))}</b><span class="small">CGST + SGST</span></div><div><b>${inr(sg('igst'))}</b><span class="small">IGST</span></div><div class="v"><b>${inr(GDOC.filter(d=>d.t==='INV').reduce((s,d)=>s+status(d).due,0))}</b><span class="small">Outstanding, all periods</span></div></div>
    <div class="panel scroll"><table class="stack"><thead><tr><th>Document</th><th>Date</th><th>Party</th><th>Place of supply</th><th class="num">Taxable</th><th class="num">GST</th><th class="num">Total</th><th>Status</th></tr></thead><tbody>${D.length?D.map(d=>{const s=d.t==='INV'?status(d):null;return `<tr><td class="nw"><a href="#staff-doc-${enc(d.no)}"><b>${d.no}</b></a><br><span class="small mut">${d.t==='CN'?'Credit note · against '+d.ref:'Tax invoice'}</span></td><td class="nw">${fd(d.d)}</td><td>${esc(d.name)}<br><span class="small mut">${d.gstin||'Unregistered'}</span></td><td>${STATES[d.pos]}<br><span class="small mut">${d.intra?'CGST + SGST':'IGST'}</span></td><td class="num">${d.t==='CN'?'−':''}${inr2(d.taxable)}</td><td class="num">${d.t==='CN'?'−':''}${inr2(r2(d.cgst+d.sgst+d.igst))}</td><td class="num">${d.t==='CN'?'−':''}${inr2(d.total)}</td><td>${s?(s.due?`<span class="badge v">Due ${inr(s.due)}</span>`:'<span class="badge ok">Paid</span>'):'<span class="badge">Issued</span>'}</td></tr>`}).join(''):'<tr><td colspan="8" class="mut">No documents in this period.</td></tr>'}</tbody></table></div>
-   <h2 style="margin-top:32px">Payments received</h2><div class="panel scroll"><table class="stack"><thead><tr><th>Date</th><th>Transaction ID</th><th>Invoice</th><th>Client</th><th>Mode</th><th class="num">Amount</th><th class="num">TDS</th><th>Client notified</th></tr></thead><tbody>${P.length?P.map(p=>`<tr><td class="nw">${fd(p.d)} ${p.time}</td><td class="nw"><b>${p.txn}</b></td><td class="nw"><a href="#staff-doc-${enc(p.inv)}">${p.inv}</a></td><td>${esc(docBy(p.inv).name)}</td><td>${p.mode}</td><td class="num">${inr2(p.amt)}</td><td class="num">${p.tds?inr2(p.tds):'–'}</td><td>${p.online?'<span class="badge ok">Email</span> <span class="badge ok">SMS</span> <span class="badge ok">WhatsApp</span>':'<span class="small mut">Bank entry</span>'}</td></tr>`).join(''):'<tr><td colspan="8" class="mut">No payments in this period.</td></tr>'}</tbody></table></div>
+   <h2 style="margin-top:32px">Payments received</h2><div class="panel scroll"><table class="stack"><thead><tr><th>Date</th><th>Transaction ID</th><th>Invoice</th><th>Client</th><th>Mode</th><th class="num">Amount</th><th class="num">TDS</th><th>Client notified</th></tr></thead><tbody>${P.length?P.map(p=>`<tr><td class="nw">${fd(p.d)} ${p.time}</td><td class="nw"><b>${esc(p.txn)}</b></td><td class="nw"><a href="#staff-doc-${enc(p.inv)}">${p.inv}</a></td><td>${esc(docBy(p.inv).name)}</td><td>${p.mode}</td><td class="num">${inr2(p.amt)}</td><td class="num">${p.tds?inr2(p.tds):'–'}</td><td>${LIVE?(p.sent?'<span class="badge ok">Email</span>':'<span class="small mut">No</span>'):p.online?'<span class="badge ok">Email</span> <span class="badge ok">SMS</span> <span class="badge ok">WhatsApp</span>':'<span class="small mut">Bank entry</span>'}</td></tr>`).join(''):'<tr><td colspan="8" class="mut">No payments in this period.</td></tr>'}</tbody></table></div>
    ${tallyPanel()}</div></section>`}
 
 /* admin: new tax invoice */
@@ -1029,7 +1030,7 @@ function staffGstNew(){if(!nf)nfReset();const stOpts=sel=>Object.entries(STATES)
   return `<section class="band"><div class="wrap"><p class="small"><a href="#staff-gst">GST invoices</a> / New tax invoice</p><h1>New tax invoice</h1>
   ${nfErr.length?`<div class="errbox" role="alert"><b>Please fix:</b><ul>${nfErr.map(e=>`<li>${e}</li>`).join('')}</ul></div>`:''}
   <form id="nfform" novalidate><div class="side"><div>
-   <div class="panel"><h3>Customer</h3><div class="form"><label>Existing client<select id="nf-c"><option value="">New customer</option>${CL.map(x=>`<option value="${x.c}" ${x.c===nf.c?'selected':''}>${x.n}</option>`).join('')}</select></label><label>Invoice date<input id="nf-d" type="date" value="${nf.d}" max="${iso(TODAY)}"></label></div>
+   <div class="panel"><h3>Customer</h3><div class="form"><label>Existing client<select id="nf-c"><option value="">New customer</option>${CL.map(x=>`<option value="${x.c}" ${x.c===nf.c?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label><label>Invoice date<input id="nf-d" type="date" value="${nf.d}" max="${iso(TODAY)}"></label></div>
     <div class="seg" role="radiogroup" aria-label="GST registration"><button type="button" role="radio" aria-checked="${nf.reg}" class="${nf.reg?'on':''}" data-nfreg="1">GST registered (B2B)</button><button type="button" role="radio" aria-checked="${!nf.reg}" class="${!nf.reg?'on':''}" data-nfreg="0">Not registered (B2C)</button></div>
     <label>Name of customer<input id="nf-name" value="${esc(nf.name)}"></label>
     ${nf.reg?`<label>GSTIN<input id="nf-gstin" value="${esc(nf.gstin)}" maxlength="15" style="text-transform:uppercase" autocomplete="off"><span class="small mut" id="nf-gmsg"></span></label>`:''}
@@ -1037,7 +1038,7 @@ function staffGstNew(){if(!nf)nfReset();const stOpts=sel=>Object.entries(STATES)
     <div class="form"><label>Place of supply (state)<select id="nf-pos" ${nf.reg?'disabled':''}>${stOpts(nf.pos)}</select>${nf.reg?'<span class="small mut">Taken from the GSTIN</span>':''}</label><label>Email, for the invoice<input id="nf-email" type="email" value="${esc(nf.email)}"></label></div></div>
    <div class="panel" style="margin-top:16px"><h3>Services</h3><div id="nf-lines">${nfLines()}</div><button type="button" class="btn sm" data-nfadd>+ Add a line</button>
     <div class="form" style="margin-top:16px"><label>Government fee paid on client's behalf (optional)<input id="nf-gov" inputmode="decimal" value="${esc(nf.gov)}" placeholder="0"><span class="small mut">Pure agent reimbursement: no GST, not part of taxable value</span></label><label>Shown on invoice as<input id="nf-govd" value="${esc(nf.govd)}"></label></div></div></div>
-   <div><div class="panel sticky"><h3>Totals</h3><div id="nf-tot"></div><button class="btn pri" type="submit" style="width:100%;margin-top:12px">Save and issue invoice</button><p class="small mut" style="margin-top:10px">Numbered automatically in the series INV/${fyOf(nf.d)}/. GST at 18% on professional fees: CGST + SGST within Maharashtra, IGST for other states.</p></div></div></div></form>
+   <div><div class="panel sticky"><h3>Totals</h3><div id="nf-tot"></div><button class="btn pri" type="submit" style="width:100%;margin-top:12px">Save and issue invoice</button><p class="small mut" style="margin-top:10px">Numbered automatically in the series INV/${fyOf(nf.d)}/. GST at 18% on professional fees: CGST + SGST within ${STATES[FIRM.st]}, IGST for other states.</p></div></div></div></form>
    <datalist id="svclist">${SV.map(s=>`<option value="${esc(s.name)}">`).join('')}</datalist></div></section>`}
 function nfLines(){return nf.lines.map((l,i)=>`<div class="nfl"><label>Description<input list="svclist" data-nfl="${i}" data-k="d" value="${esc(l.d)}" placeholder="Service, period"></label><label>SAC<input data-nfl="${i}" data-k="sac" value="${esc(l.sac)}" inputmode="numeric" maxlength="8"></label><label>Amount (₹)<input data-nfl="${i}" data-k="amt" value="${esc(l.amt)}" inputmode="decimal" placeholder="0.00"></label>${nf.lines.length>1?`<button type="button" class="xbtn sm" data-nfdel="${i}" aria-label="Remove line ${i+1}" title="Remove">×</button>`:'<span></span>'}</div>`).join('')}
 function nfDoc(){return gcalc({t:'INV',d:nf.d,name:nf.name,gstin:nf.reg?nf.gstin.toUpperCase():'',addr:nf.addr,pos:nf.reg&&nf.gstin.length>=2?nf.gstin.slice(0,2):nf.pos,lines:nf.lines.map(l=>({...l,amt:r2(l.amt)})),gov:nf.gov,govd:nf.govd})}
@@ -1264,7 +1265,7 @@ document.addEventListener('submit',e=>{const id=e.target.id;
 });
 
 /* ---------- Bank reconciliation sample (HDFC current account, Nov 2026) ---------- */
-const OPEN=500000;
+let RC={head:'Sharda Agro Foods Pvt Ltd · HDFC Bank current account ending 0012 · statement imported from CSV',month:'November 2026',end:'30 Nov',books:500000,bank:500000};
 let BK=[
  {id:'B1',d:'2026-11-01',party:'Kaveri Traders',dir:'in',amt:118000,ref:'N305126741882'},
  {id:'B2',d:'2026-11-03',party:'R K Properties, rent Nov',dir:'out',amt:45000,ref:'000412'},
@@ -1297,7 +1298,7 @@ function autoMatch(){
     if(b){used.add(b.id);s.m={b:b.id,how,sc,ok:false}}
   });
 }
-const bal=(arr)=>arr.reduce((t,x)=>t+(x.dir==='in'?x.amt:-x.amt),OPEN);
+const bal=(arr,open)=>r2(arr.reduce((t,x)=>t+(x.dir==='in'?x.amt:-x.amt),open));
 
 /* ---------- Certificates ---------- */
 const CERTS=[
@@ -1307,7 +1308,7 @@ const CERTS=[
  {id:'C2',c:'SAF',t:'Turnover certificate',purpose:'Working capital loan application',asOf:'2026-03-31',prep:'VI',st:'Approved',udin:'',
   years:[['FY 2023-24',31846220],['FY 2024-25',39210880],['FY 2025-26',48632410]]}
 ];
-let certSel='C1';const ME='AR';
+let certSel='C1',ME='AR';
 function inWords(n){const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
   const two=x=>x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:''),three=x=>(x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
   let s='';const cr=Math.floor(n/1e7);n%=1e7;const l=Math.floor(n/1e5);n%=1e5;const t=Math.floor(n/1e3);n%=1e3;
@@ -1336,15 +1337,16 @@ const GLY={start:'Pvt Ltd',reg:'IEC',gst:'GST',proj:'DPR',esi:'ESI · EPF',mca:'
 let shelfI=2,megaCat='gst';
 let VIEW='admin';try{VIEW=localStorage.getItem('athervin-view')||'admin'}catch(e){}
 function applyView(){document.querySelectorAll('[data-view]').forEach(b=>{const on=b.dataset.view===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const a=VIEW==='admin',fa=$('#fadmin'),fc=$('#fclient');if(fa)fa.hidden=!a;if(fc)fc.textContent=a?'Client Login':'Login'}
+  const a=VIEW==='admin',fa=$('#fadmin'),fc=$('#fclient');if(fa){fa.hidden=!a;fa.style.display=a?'':'none'}if(fc)fc.textContent=a?'Client Login':'Login'}
 function setView(v){VIEW=v;try{localStorage.setItem('athervin-view',v)}catch(e){}if(v==='client'&&(curHash==='admin'||curHash.startsWith('staff')))location.hash='login';else rer();applyView()}
+const SNAV=[['staff','Tasks'],['staff-clients','Clients'],['staff-recon','Bank reconciliation'],['staff-certs','Certificates'],['staff-gst','GST invoices'],['staff-dues','Due date updates'],['staff-fees','Fees']];
 function header(h){
   const srch=`<button class="sbtn" id="srchbtn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>`;
   const svcb=(t,on)=>`<button class="navb ${on?'on':''}" id="svcbtn" aria-expanded="false" aria-controls="mega">${t} <span class="car" aria-hidden="true">▾</span></button>`;
   let nav;
   if(h==='tally')h='staff-gst';
-  if(h.startsWith('portal'))nav=`${srch}<nav class="nav"><a class="on" href="#portal">My compliance</a>${svcb('Buy a service')}<a href="#home">Sign out</a></nav>`;
-  else if(h.startsWith('staff'))nav=`<nav class="nav">${[['staff','Tasks'],['staff-clients','Clients'],['staff-recon','Bank reconciliation'],['staff-certs','Certificates'],['staff-gst','GST invoices'],['staff-dues','Due date updates'],['staff-fees','Fees']].map(([k,t])=>`<a class="${h===k||(k==='staff-gst'&&(h.startsWith('staff-gst')||h.startsWith('staff-doc')))?'on':''}" href="#${k}">${t}</a>`).join('')}<a href="#admin">Sign out</a></nav>`;
+  if(h.startsWith('portal'))nav=`${srch}<nav class="nav"><a class="on" href="#portal">My compliance</a>${svcb('Buy a service')}<a href="#home" data-signout>Sign out</a></nav>`;
+  else if(h.startsWith('staff'))nav=`<nav class="nav">${SNAV.map(([k,t])=>`<a class="${h===k||(k==='staff-gst'&&(h.startsWith('staff-gst')||h.startsWith('staff-doc')))||(k==='staff'&&h.startsWith('staff-task'))||(k==='staff-clients'&&h.startsWith('staff-client'))?'on':''}" href="#${k}">${t}</a>`).join('')}<a href="#admin" data-signout>Sign out</a></nav>`;
   else nav=`${srch}<nav class="nav">${svcb('Services',h==='services'||h.startsWith('svc-'))}<a class="${h==='calendar'?'on':''}" href="#calendar">Calendar</a><a class="${h==='pay'?'on':''}" href="#pay">Pay online</a><a class="${h==='contact'?'on':''}" href="#contact">Contact</a></nav>${VIEW==='admin'?`<span class="logins hl"><a class="btn" href="#admin">Admin Login</a><a class="btn pri" href="#login">Client Login</a></span>`:'<a class="btn pri hl" href="#login">Login</a>'}`;
   $('#hdr').innerHTML=`<a class="brand" href="#home"><span class="mark">A</span><span><b>Athervin</b><small>${h==='admin'?'Admin':h.startsWith('staff')?'Admin workspace':h.startsWith('portal')?'Client portal':'Tax and compliance experts'}</small></span></a>${nav}`;
 }
@@ -1411,7 +1413,8 @@ function service(id){
    ${s.cat==='tm'?`<div class="panel tmlink"><div><h3 style="margin:0 0 4px">Which class is your brand in?</h3><p class="mut" style="margin:0">Search all 45 trademark classes by product, service or class number.</p></div><a class="btn" href="#tm-classes">Browse trademark classes</a></div>`:''}
    <h2 style="margin-top:40px">Plans</h2>${plans(s)}</div></section>`;
 }
-function contactBand(){return `<section class="band" id="contactband"><div class="wrap two"><div><h2>Talk to an expert</h2><p>Tell us what you need. An expert calls you back within one working day with the documents list and fee.</p><p><b>Phone</b> 020 5555 0142<br><b>Email</b> hello@athervin.example<br><b>Office</b> Riverside Court, Baner Road, Pune</p></div>
+let contactLines=()=>'';
+function contactBand(){return `<section class="band" id="contactband"><div class="wrap two"><div><h2>Talk to an expert</h2><p>Tell us what you need. An expert calls you back within one working day with the documents list and fee.</p><p>${LIVE?contactLines():"<b>Phone</b> 020 5555 0142<br><b>Email</b> hello@athervin.example<br><b>Office</b> Riverside Court, Baner Road, Pune"}</p></div>
   <div class="panel"><h3>How would you like help?</h3><div class="xopts">${xOpts('data-expert')}</div><p class="small mut" style="margin:12px 0 0">Either way, you pick the kind of expert at the end: chartered accountant, company secretary, labour law expert or legal expert.</p></div></div></section>`}
 const CLIENT_LOGIN=t=>`<div class="panel"><h2>${t}</h2><label>Email<input value="accounts@shardaagro.example" autocomplete="username"></label><label>Password<input type="password" value="samplepass" autocomplete="current-password"></label><label>One-time code sent to your mobile<input inputmode="numeric" value="482193"></label><a class="btn pri" href="#portal">Sign in to the sample client portal</a></div>`;
 function login(){return `<section class="band"><div class="wrap" style="max-width:34rem">${CLIENT_LOGIN(VIEW==='admin'?'Client Login':'Login')}<p class="small mut" style="margin-top:12px">New to Athervin? <a href="#contact">Talk to an expert</a> and we set up your client account.</p></div></section>`}
@@ -1433,16 +1436,16 @@ function portal(){
 function staffBoard(){
   const vis=TASKS.filter(t=>staffFilter==='all'||t.a===staffFilter);
   const od=TASKS.filter(t=>t.st!=='Filed'&&pd(t.due)<TODAY).length,wk=TASKS.filter(t=>t.st!=='Filed'&&pd(t.due)>=TODAY&&(pd(t.due)-TODAY)/864e5<=7).length;
-  return `<section class="band"><div class="wrap"><div class="apphead"><div><span class="small mut">${STAFF[ME]}, ${ROLE[ME]}</span><h1>Tasks</h1></div><div class="row"><label style="margin:0">Assigned to<select id="who"><option value="all">Everyone</option>${Object.keys(STAFF).map(k=>`<option value="${k}" ${staffFilter===k?'selected':''}>${STAFF[k]}</option>`).join('')}</select></label><button class="btn pri" id="gen" style="align-self:end">Create ${MONL[genMonth%12]} ${genMonth>11?2027:2026} tasks</button></div></div>
+  return `<section class="band"><div class="wrap"><div class="apphead"><div><span class="small mut">${STAFF[ME]}, ${ROLE[ME]}</span><h1>Tasks</h1></div><div class="row"><label style="margin:0">Assigned to<select id="who"><option value="all">Everyone</option>${Object.keys(STAFF).map(k=>`<option value="${k}" ${staffFilter===k?'selected':''}>${STAFF[k]}</option>`).join('')}</select></label><button class="btn pri" id="gen" style="align-self:end">Create ${MONL[genMonth%12]} ${genY+Math.floor(genMonth/12)} tasks</button></div></div>
    <div class="figs"><div class="${od?'v':''}"><b>${od}</b><span class="small">Overdue</span></div><div class="v"><b>${wk}</b><span class="small">Due in 7 days</span></div><div><b>${TASKS.filter(t=>t.st==='Client approval'||t.st==='Waiting for documents').length}</b><span class="small">Waiting on clients</span></div><div><b>${TASKS.filter(t=>t.st==='In review').length}</b><span class="small">For partner review</span></div><div><b>${inr(INV.reduce((t,i)=>t+i.out,0))}</b><span class="small">Fees outstanding</span></div></div>
-   <div class="board">${STAT.map(s=>{const L=vis.filter(t=>t.st===s).sort((a,b)=>a.due.localeCompare(b.due));return `<div class="col"><h3><span>${s}</span><span class="mut">${L.length}</span></h3>${L.map(t=>{const late=t.st!=='Filed'&&pd(t.due)<TODAY;return `<div class="card"><b>${t.s} · ${t.per}</b><span class="mut">${cl(t.c).n}</span><div class="row"><span class="${late?'od':''}">${late?'Overdue, ':'Due '}${fd(t.due)}</span><span class="badge">${t.a}</span></div>${s!=='Filed'?`<div class="row"><span class="small mut">Reviewer ${t.r}</span><button class="btn sm" data-next="${t.id}">Move on →</button></div>`:''}</div>`}).join('')||'<p class="small mut">Nothing here</p>'}</div>`}).join('')}</div>
+   <div class="board">${STAT.map(s=>{const L=vis.filter(t=>t.st===s).sort((a,b)=>a.due.localeCompare(b.due));return `<div class="col"><h3><span>${s}</span><span class="mut">${L.length}</span></h3>${L.map(t=>{const late=t.st!=='Filed'&&pd(t.due)<TODAY;return `<div class="card"><b>${LIVE?`<a href="#staff-task-${t.id}">${esc(t.s)} · ${esc(t.per)}</a>`:t.s+' · '+t.per}</b><span class="mut">${esc(cl(t.c).n)}</span><div class="row"><span class="${late?'od':''}">${late?'Overdue, ':'Due '}${fd(t.due)}</span><span class="badge">${t.a}</span></div>${s!=='Filed'?`<div class="row"><span class="small mut">Reviewer ${t.r}</span><button class="btn sm" data-next="${t.id}">Move on →</button></div>`:''}</div>`}).join('')||'<p class="small mut">Nothing here</p>'}</div>`}).join('')}</div>
    <p class="small mut">Initials: ${Object.keys(STAFF).map(k=>k+' '+STAFF[k]+' ('+ROLE[k]+')').join(' · ')}. Every status change is written to the audit log.</p></div></section>`;
 }
 function staffClients(){
-  return `<section class="band"><div class="wrap"><div class="apphead"><h1>Clients</h1><span class="small mut">${CL.length} clients · GSTINs and PANs are fictitious samples</span></div>
-   <div class="scroll panel"><table class="stack"><thead><tr><th>Code</th><th>Client</th><th>Type</th><th>PAN</th><th>GSTIN</th><th>CIN / LLPIN</th><th>Manager</th><th>Open tasks</th></tr></thead><tbody>${CL.map(c=>`<tr><td>${c.c}</td><td><b>${c.n}</b></td><td>${c.e}</td><td class="nw">${c.pan}</td><td class="nw">${c.gst||'—'}</td><td class="nw">${c.id||'—'}</td><td>${STAFF[c.m]}</td><td class="num">${TASKS.filter(t=>t.c===c.c&&t.st!=='Filed').length}</td></tr>`).join('')}</tbody></table></div>
+  return `<section class="band"><div class="wrap"><div class="apphead"><h1>Clients</h1><span class="small mut">${CL.length} clients${LIVE?'':' · GSTINs and PANs are fictitious samples'}</span></div>
+   <div class="scroll panel"><table class="stack"><thead><tr><th>Code</th><th>Client</th><th>Type</th><th>PAN</th><th>GSTIN</th><th>CIN / LLPIN</th><th>Manager</th><th>Open tasks</th></tr></thead><tbody>${CL.map(c=>`<tr><td>${c.c}</td><td><b>${LIVE?`<a href="#staff-client-${c.c}">${esc(c.n)}</a>`:esc(c.n)}</b></td><td>${c.e}</td><td class="nw">${c.pan}</td><td class="nw">${c.gst||'—'}</td><td class="nw">${c.id||'—'}</td><td>${STAFF[c.m]}</td><td class="num">${TASKS.filter(t=>t.c===c.c&&t.st!=='Filed').length}</td></tr>`).join('')}</tbody></table></div>
    <h2 style="margin-top:36px">Add a client</h2><p class="mut">Identifiers are checked as you type: PAN format and holder type, GSTIN check digit and embedded PAN, CIN and LLPIN format.</p>
-   <form class="panel" id="addc" novalidate><div class="form"><label>Legal name<input id="c-n" value="Indus Valley Organics Pvt Ltd"></label><label>Entity type<select id="c-e">${['Private limited','Public limited','One person company','LLP','Partnership','Proprietorship','Individual','HUF','Trust','Society'].map(e=>`<option>${e}</option>`).join('')}</select></label><label>PAN<input id="c-p" value="AABCI5517P" maxlength="10"><span class="hint" id="h-p"></span></label><label>GSTIN<input id="c-g" value="27AABCI5517P1Z6" maxlength="15"><span class="hint" id="h-g"></span></label><label>CIN or LLPIN<input id="c-i" value="U01100MH2023PTC401122" maxlength="21"><span class="hint" id="h-i"></span></label><label>Manager<select id="c-m">${Object.keys(STAFF).map(k=>`<option value="${k}">${STAFF[k]}</option>`).join('')}</select></label></div><button class="btn pri" type="submit" id="c-save">Save client</button></form></div></section>`;
+   <form class="panel" id="addc" novalidate><div class="form"><label>Legal name<input id="c-n" value="${LIVE?'':'Indus Valley Organics Pvt Ltd'}"></label><label>Entity type<select id="c-e">${['Private limited','Public limited','One person company','LLP','Partnership','Proprietorship','Individual','HUF','Trust','Society'].map(e=>`<option>${e}</option>`).join('')}</select></label><label>PAN<input id="c-p" value="${LIVE?'':'AABCI5517P'}" maxlength="10"><span class="hint" id="h-p"></span></label><label>GSTIN<input id="c-g" value="${LIVE?'':'27AABCI5517P1Z6'}" maxlength="15"><span class="hint" id="h-g"></span></label><label>CIN or LLPIN<input id="c-i" value="${LIVE?'':'U01100MH2023PTC401122'}" maxlength="21"><span class="hint" id="h-i"></span></label><label>Email<input id="c-em" type="email" value="${LIVE?'':'accounts@indusvalley.example'}"></label><label>Mobile<input id="c-ph" inputmode="tel" value="${LIVE?'':'9822011334'}"></label><label>Address<input id="c-ad" value="${LIVE?'':'18 Market Yard, Nashik 422001'}"></label><label>State<select id="c-st">${Object.entries(STATES).map(([k,v])=>`<option value="${k}" ${k===FIRM.st?'selected':''}>${k} · ${v}</option>`).join('')}</select></label><label>Manager<select id="c-m">${Object.keys(STAFF).map(k=>`<option value="${k}">${STAFF[k]}</option>`).join('')}</select></label></div><button class="btn pri" type="submit" id="c-save">Save client</button></form></div></section>`;
 }
 const PANT={'Private limited':'C','Public limited':'C','One person company':'C','LLP':'F','Partnership':'F','Proprietorship':'P','Individual':'P','HUF':'H','Trust':'T','Society':'A'};
 function checkClient(){
@@ -1466,47 +1469,48 @@ function checkClient(){
 }
 function staffRecon(){
   const mt=new Set(ST.filter(s=>s.m).map(s=>s.m.b));
-  const books=bal(BK),bank=bal(ST);
+  const books=bal(BK,RC.books),bank=bal(ST,RC.bank),opd=r2(RC.bank-RC.books);
   const depNC=BK.filter(b=>!mt.has(b.id)&&b.dir==='in'),chqNP=BK.filter(b=>!mt.has(b.id)&&b.dir==='out'),bDr=ST.filter(s=>!s.m&&s.dir==='out'),bCr=ST.filter(s=>!s.m&&s.dir==='in');
   const sum=a=>a.reduce((t,x)=>t+x.amt,0);
-  const calc=books-sum(depNC)+sum(chqNP)-sum(bDr)+sum(bCr),diff=calc-bank;
+  const calc=r2(books-sum(depNC)+sum(chqNP)-sum(bDr)+sum(bCr)+opd),diff=r2(calc-bank);
   const pend=ST.filter(s=>s.m&&!s.m.ok).length;
-  return `<section class="band"><div class="wrap"><div class="apphead"><div><span class="small mut">Sharda Agro Foods Pvt Ltd · HDFC Bank current account ending 0012 · statement imported from CSV</span><h1>Bank reconciliation, November 2026</h1></div><div class="row"><button class="btn" id="rerun">Run auto-match</button><button class="btn pri" id="okall" ${pend?'':'disabled'}>Confirm ${pend} suggested</button></div></div>
-   <div class="figs"><div><b>${inr(bank)}</b><span class="small">Balance per bank, 30 Nov</span></div><div><b>${inr(books)}</b><span class="small">Balance per books, 30 Nov</span></div><div><b>${ST.filter(s=>s.m).length} of ${ST.length}</b><span class="small">Statement lines matched</span></div><div class="${diff?'v':''}"><b>${inr(Math.abs(diff))}</b><span class="small">${diff?'Unexplained difference':'Difference, fully explained'}</span></div></div>
-   <div class="side"><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Bank narration</th><th class="num">Withdrawal</th><th class="num">Deposit</th><th>Matched book entry</th><th></th></tr></thead><tbody>${ST.map(s=>{const b=s.m&&BK.find(x=>x.id===s.m.b);return `<tr><td class="nw">${fd(s.d).slice(0,6)}</td><td class="small">${esc(s.nar)}</td><td class="num">${s.dir==='out'?inr(s.amt):''}</td><td class="num">${s.dir==='in'?inr(s.amt):''}</td><td class="small">${b?`<b>${esc(b.party)}</b><br>${fd(b.d).slice(0,6)} · ${s.m.how}`:'<span class="od">No book entry</span>'}</td><td>${b?(s.m.ok?'<span class="badge ok">Confirmed</span>':`<div class="row" style="flex-wrap:nowrap;gap:6px"><span class="badge">${s.m.sc}%</span><button class="btn sm" data-ok="${s.id}">Confirm</button><button class="btn sm" data-no="${s.id}" aria-label="Reject">✕</button></div>`):`<button class="btn sm" data-mk="${s.id}">Create voucher</button>`}</td></tr>`}).join('')}</tbody></table></div>
+  return `<section class="band"><div class="wrap"><div class="apphead"><div><span class="small mut">${esc(RC.head)}</span><h1>Bank reconciliation, ${RC.month}</h1></div><div class="row"><button class="btn" id="rerun">Run auto-match</button><button class="btn pri" id="okall" ${pend?'':'disabled'}>Confirm ${pend} suggested</button></div></div>
+   <div class="figs"><div><b>${inr(bank)}</b><span class="small">Balance per bank, ${RC.end}</span></div><div><b>${inr(books)}</b><span class="small">Balance per books, ${RC.end}</span></div><div><b>${ST.filter(s=>s.m).length} of ${ST.length}</b><span class="small">Statement lines matched</span></div><div class="${diff?'v':''}"><b>${inr(Math.abs(diff))}</b><span class="small">${diff?'Unexplained difference':'Difference, fully explained'}</span></div></div>
+   <div class="side"><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Bank narration</th><th class="num">Withdrawal</th><th class="num">Deposit</th><th>Matched book entry</th><th></th></tr></thead><tbody>${ST.map(s=>{const b=s.m&&BK.find(x=>x.id===s.m.b);return `<tr><td class="nw">${fd(s.d).slice(0,6)}</td><td class="small">${esc(s.nar)}</td><td class="num">${s.dir==='out'?inr(s.amt):''}</td><td class="num">${s.dir==='in'?inr(s.amt):''}</td><td class="small">${b?`<b>${esc(b.party)}</b><br>${fd(b.d).slice(0,6)} · ${esc(s.m.how)}`:'<span class="od">No book entry</span>'}</td><td>${b?(s.m.ok?`<span class="badge ok">Confirmed</span>${LIVE?` <button class="btn sm" data-unmatch="${s.id}">Undo</button>`:''}`:`<div class="row" style="flex-wrap:nowrap;gap:6px"><span class="badge">${s.m.sc}%</span><button class="btn sm" data-ok="${s.id}">Confirm</button><button class="btn sm" data-no="${s.id}" aria-label="Reject">✕</button></div>`):`<button class="btn sm" data-mk="${s.id}">Create voucher</button>`}</td></tr>`}).join('')}</tbody></table></div>
     <div class="panel"><h3>Bank reconciliation statement</h3><table><tbody>
      <tr><td>Balance as per books</td><td class="num">${inr(books)}</td></tr>
      <tr><td>Less: cheques deposited, not yet credited${depNC.map(x=>`<br><span class="small mut">${esc(x.party)}</span>`).join('')}</td><td class="num">${depNC.length?'−'+inr(sum(depNC)):'—'}</td></tr>
      <tr><td>Add: cheques issued, not yet presented${chqNP.map(x=>`<br><span class="small mut">${esc(x.party)}</span>`).join('')}</td><td class="num">${chqNP.length?inr(sum(chqNP)):'—'}</td></tr>
      <tr><td>Less: bank debits not in books${bDr.map(x=>`<br><span class="small mut">${esc(x.nar.slice(0,28))}</span>`).join('')}</td><td class="num">${bDr.length?'−'+inr(sum(bDr)):'—'}</td></tr>
      <tr><td>Add: bank credits not in books</td><td class="num">${bCr.length?inr(sum(bCr)):'—'}</td></tr>
+     ${opd?`<tr><td>Difference in opening balances, brought forward</td><td class="num">${opd<0?'−':''}${inr(Math.abs(opd))}</td></tr>`:''}
      <tr><td><b>Balance as per bank</b></td><td class="num"><b>${inr(calc)}</b></td></tr></tbody></table>
-     <p class="small mut" style="margin-top:10px">Matching runs in three passes: same amount with cheque number or UTR; same amount within 3 days, ranked by narration similarity; then combinations for split payments. Every match needs a person to confirm it.</p></div></div></div></section>`;
+     <p class="small mut" style="margin-top:10px">Matching first looks for the same amount with the cheque number or UTR, then for the same amount within 3 days with a similar name. Every match needs a person to confirm it.</p></div></div></div></section>`;
 }
 function staffCerts(){
   const c=CERTS.find(x=>x.id===certSel),k=cl(c.c);
   let body;
   if(c.rows){const ta=c.rows.reduce((t,r)=>t+r[1],0),tl=c.liab.reduce((t,r)=>t+r[1],0),nw=ta-tl;
-    body=`<p>We have examined the bank statements, investment statements, valuation reports and loan statements of <b>Mr ${k.n}</b> (PAN ${k.pan}) produced before us, for the purpose of certifying his net worth as at ${fd(c.asOf)}. This certificate is issued at his request for ${c.purpose.toLowerCase()}.</p>
-     <table><thead><tr><th>Particulars</th><th class="num">Amount (₹)</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('en-IN')}</td></tr>`).join('')}<tr><td><b>Total assets (A)</b></td><td class="num"><b>${ta.toLocaleString('en-IN')}</b></td></tr>${c.liab.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('en-IN')}</td></tr>`).join('')}<tr><td><b>Total liabilities (B)</b></td><td class="num"><b>${tl.toLocaleString('en-IN')}</b></td></tr><tr><td><b>Net worth (A − B)</b></td><td class="num"><b>${nw.toLocaleString('en-IN')}</b></td></tr></tbody></table>
-     <p style="margin-top:14px">On the basis of our examination and the information and explanations given to us, we certify that the net worth of Mr ${k.n} as at ${fd(c.asOf)} is ₹${nw.toLocaleString('en-IN')} (${inWords(nw)}).</p>`}
-  else body=`<p>On the basis of the audited financial statements and books of account of <b>${k.n}</b> (CIN ${k.id}, PAN ${k.pan}, GSTIN ${k.gst}) produced before us, we certify the turnover of the company for the following years. This certificate is issued at the company's request for its ${c.purpose.toLowerCase()}.</p>
-     <table><thead><tr><th>Financial year</th><th class="num">Turnover (₹)</th></tr></thead><tbody>${c.years.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1].toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table>`;
+    body=`<p>We have examined the bank statements, investment statements, valuation reports and loan statements of <b>${esc(k.n)}</b> (PAN ${k.pan}) produced before us, for the purpose of certifying the net worth as at ${fd(c.asOf)}. This certificate is issued on request for: ${esc(c.purpose)}.</p>
+     <table><thead><tr><th>Particulars</th><th class="num">Amount (₹)</th></tr></thead><tbody>${c.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="num">${r[1].toLocaleString('en-IN')}</td></tr>`).join('')}<tr><td><b>Total assets (A)</b></td><td class="num"><b>${ta.toLocaleString('en-IN')}</b></td></tr>${c.liab.map(r=>`<tr><td>${esc(r[0])}</td><td class="num">${r[1].toLocaleString('en-IN')}</td></tr>`).join('')}<tr><td><b>Total liabilities (B)</b></td><td class="num"><b>${tl.toLocaleString('en-IN')}</b></td></tr><tr><td><b>Net worth (A − B)</b></td><td class="num"><b>${nw.toLocaleString('en-IN')}</b></td></tr></tbody></table>
+     <p style="margin-top:14px">On the basis of our examination and the information and explanations given to us, we certify that the net worth of ${esc(k.n)} as at ${fd(c.asOf)} is ₹${nw.toLocaleString('en-IN')} (${inWords(nw)}).</p>`}
+  else body=`<p>On the basis of the audited financial statements and books of account of <b>${esc(k.n)}</b> (${[k.id&&(k.e==='LLP'?'LLPIN ':'CIN ')+k.id,'PAN '+k.pan,k.gst&&'GSTIN '+k.gst].filter(Boolean).join(', ')}) produced before us, we certify the turnover for the following years. This certificate is issued on request for: ${esc(c.purpose)}.</p>
+     <table><thead><tr><th>Financial year</th><th class="num">Turnover (₹)</th></tr></thead><tbody>${c.years.map(r=>`<tr><td>${esc(r[0])}</td><td class="num">${r[1].toLocaleString('en-IN')}</td></tr>`).join('')}</tbody></table>`;
   const issued=c.st==='Issued',canApprove=c.st==='In review'&&c.prep!==ME;
-  return `<section class="band"><div class="wrap"><div class="apphead"><h1>Certificates</h1><div class="row">${CERTS.map(x=>`<button class="btn sm ${x.id===certSel?'pri':''}" data-cert="${x.id}">${x.t} · ${cl(x.c).n.split(' ')[0]}</button>`).join('')}</div></div>
-   <div class="side"><div class="cert">${issued?'':'<div class="wm">DRAFT</div>'}<div class="lh"><span><h4>Athervin</h4>Chartered Accountants · Pune</span><span style="text-align:right">Ref ${c.id}/26-27<br>${fd(TODAY)}</span></div><p style="text-align:center"><b>TO WHOMSOEVER IT MAY CONCERN</b><br><b>${c.t.toUpperCase()}</b></p>${body}
-     <p style="margin-top:28px">For Athervin, Chartered Accountants<br>Firm registration no.: set in firm settings<br><br><b>CA ${STAFF.AR}</b>, Partner<br>Membership no.: set in staff profile<br>UDIN: ${issued?c.udin:'to be generated on the ICAI portal'}<br>Place: Pune</p></div>
+  return `<section class="band"><div class="wrap"><div class="apphead"><h1>Certificates</h1><div class="row">${CERTS.map(x=>`<button class="btn sm ${x.id===certSel?'pri':''}" data-cert="${x.id}">${x.t} · ${esc(cl(x.c).n.split(' ')[0])}</button>`).join('')}</div></div>
+   <div class="side"><div class="cert">${issued?'':'<div class="wm">DRAFT</div>'}<div class="lh"><span><h4>Athervin</h4>Chartered Accountants · ${esc(FIRM.city||'Pune')}</span><span style="text-align:right">Ref ${c.id}/26-27<br>${fd(TODAY)}</span></div><p style="text-align:center"><b>TO WHOMSOEVER IT MAY CONCERN</b><br><b>${c.t.toUpperCase()}</b></p>${body}
+     <p style="margin-top:28px">For Athervin, Chartered Accountants<br>Firm registration no.: ${esc(FIRM.frn||'set in firm settings')}<br><br><b>${esc(c.sig||'CA '+STAFF.AR)}</b>, Partner<br>Membership no.: ${esc(c.mem||'set in staff profile')}<br>UDIN: ${issued?c.udin:'to be generated on the ICAI portal'}<br>Place: ${esc(FIRM.city||'Pune')}</p></div>
     <div class="panel"><h3>Review</h3><p><span class="badge ${issued?'ok':'v'}">${c.st}</span></p><ol class="steps">${['Drafted from template','Partner review','Approved','UDIN entered and issued'].map((s,i)=>{const at={'In review':1,'Approved':2,'Issued':4}[c.st];return `<li class="${i<at?'done':i===at?'now':''}"><span>${s}${i===0?`<br><span class="small mut">by ${STAFF[c.prep]}</span>`:''}</span><span></span></li>`}).join('')}</ol>
      ${c.st==='In review'?`<button class="btn pri" data-appr ${canApprove?'':'disabled'}>Approve as ${STAFF[ME]}</button>${canApprove?'':'<p class="small mut">The person who prepared a certificate cannot approve it.</p>'}`:''}
-     ${c.st==='Approved'?`<label style="margin-top:12px">UDIN (18 characters)<input id="udin" maxlength="18" placeholder="26xxxxxx…" value="26104512BKCDZX7341"><span class="hint" id="h-u"></span></label><button class="btn pri" data-issue>Issue and lock PDF</button>`:''}
+     ${c.st==='Approved'?`<label style="margin-top:12px">UDIN (18 characters)<input id="udin" maxlength="18" placeholder="26xxxxxx…" value="${LIVE?'':'26104512BKCDZX7341'}"><span class="hint" id="h-u"></span></label><button class="btn pri" data-issue>Issue and lock PDF</button>`:''}
      ${issued?'<p class="small">Issued and locked. The PDF is stored in the client\'s documents and can no longer be edited.</p>':''}
      <p class="small mut" style="margin-top:14px">PDFs are produced on the server from this template. The draft watermark stays until a UDIN is entered.</p></div></div></div></section>`;
 }
 function staffFees(){
   const t=k=>INV.reduce((s,i)=>s+i[k],0);
-  return `<section class="band"><div class="wrap"><div class="apphead"><h1>Fees</h1><span class="small mut">FY 2026-27 · firm GSTIN state 27 (Maharashtra)</span></div>
+  return `<section class="band"><div class="wrap"><div class="apphead"><h1>Fees</h1><span class="small mut">FY ${fyOf(iso(TODAY))} · firm GSTIN state ${FIRM.st} (${STATES[FIRM.st]})</span></div>
    <div class="figs"><div><b>${inr(t('fee'))}</b><span class="small">Professional fees billed</span></div><div><b>${inr(t('rec'))}</b><span class="small">Received</span></div><div><b>${inr(t('tds'))}</b><span class="small">TDS deducted by clients</span></div><div class="v"><b>${inr(t('out'))}</b><span class="small">Outstanding</span></div></div>
-   <div class="scroll panel"><table><thead><tr><th>Invoice</th><th>Client</th><th>Date</th><th class="num">Fee</th><th class="num">GST</th><th class="num">Govt fee</th><th class="num">Total</th><th class="num">Received</th><th class="num">TDS</th><th class="num">Outstanding</th></tr></thead><tbody>${INV.map(i=>`<tr><td class="nw">${i.no}<br><span class="small mut">${i.s}</span></td><td>${cl(i.c).n}</td><td class="nw">${fd(i.d)}</td><td class="num">${inr(i.fee)}</td><td class="num">${inr(i.g)}<br><span class="small mut">${i.intra?'CGST + SGST':'IGST'}</span></td><td class="num">${i.gov?inr(i.gov):'—'}</td><td class="num">${inr(i.tot)}</td><td class="num">${i.rec?inr(i.rec):'—'}</td><td class="num">${i.tds?inr(i.tds):'—'}</td><td class="num">${i.out?`<span class="od">${inr(i.out)}</span>`:'Paid'}</td></tr>`).join('')}</tbody></table></div>
+   <div class="scroll panel"><table><thead><tr><th>Invoice</th><th>Client</th><th>Date</th><th class="num">Fee</th><th class="num">GST</th><th class="num">Govt fee</th><th class="num">Total</th><th class="num">Received</th><th class="num">TDS</th><th class="num">Outstanding</th></tr></thead><tbody>${INV.map(i=>`<tr><td class="nw">${i.no}<br><span class="small mut">${esc(i.s)}</span></td><td>${esc(i.c?cl(i.c).n:docBy(i.no).name)}</td><td class="nw">${fd(i.d)}</td><td class="num">${inr(i.fee)}</td><td class="num">${inr(i.g)}<br><span class="small mut">${i.intra?'CGST + SGST':'IGST'}</span></td><td class="num">${i.gov?inr(i.gov):'—'}</td><td class="num">${inr(i.tot)}</td><td class="num">${i.rec?inr(i.rec):'—'}</td><td class="num">${i.tds?inr(i.tds):'—'}</td><td class="num">${i.out?`<span class="od">${inr(i.out)}</span>`:'Paid'}</td></tr>`).join('')}</tbody></table></div>
    <p class="small mut" style="margin-top:10px">GST at 18% applies to professional fees only; government fees paid on the client's behalf are shown separately with no GST. Intra-state invoices split CGST and SGST, inter-state invoices charge IGST.</p></div></section>`;
 }
 
@@ -1652,10 +1656,11 @@ function renderX(){
   else{const ex=EXPERTS.find(x=>x.id===xs.expert),sv=xs.svc&&SV.find(x=>x.id===xs.svc);
     h+=`<h2 id="xm-t">${xs.mode==='ask'?'Question received':'Call back requested'}</h2><p>Thank you, ${esc(xs.name)}. ${xs.mode==='ask'?`A ${ex.n.toLowerCase()} will reply by email within two working days.`:`A ${ex.n.toLowerCase()} will call you ${xs.time==='Any time'?'':'in the '+xs.time.split(',')[0].toLowerCase()+' '}within one working day.`}</p>
     <table class="xsum"><tbody><tr><td>Expert</td><td>${ex.n}</td></tr><tr><td>Mobile</td><td>${esc(xs.phone)}</td></tr>${xs.email?`<tr><td>Email</td><td>${esc(xs.email)}</td></tr>`:''}${sv?`<tr><td>Service</td><td>${sv.name}</td></tr>`:''}${xs.mode==='talk'?`<tr><td>Best time</td><td>${xs.time}</td></tr>`:''}${xs.q?`<tr><td>${xs.mode==='ask'?'Question':'Note'}</td><td>${esc(xs.q)}</td></tr>`:''}</tbody></table>
-    <p class="small mut">Preview only: nothing was sent. On the live site this goes to the ${ex.n.toLowerCase()} team's queue in the staff workspace.</p><div class="xact"><span></span><button class="btn pri" data-xmclose>Done</button></div>`}
+    <p class="small mut">${LIVE?`Your reference number is <b>${esc(xs.ref)}</b>.${xs.email?' We have emailed you a copy.':''}`:`Preview only: nothing was sent. On the live site this goes to the ${ex.n.toLowerCase()} team's queue in the staff workspace.`}</p><div class="xact"><span></span><button class="btn pri" data-xmclose>Done</button></div>`}
   $('#xbody').innerHTML=h+'</div>';
   const f=$('#xbody').querySelector('.xerr')?.closest('label')?.querySelector('input,textarea')||$('#xbody').querySelector('input,.xopt.on,.xopt,button.pri');if(f)f.focus({preventScroll:true});
 }
+let sendX=()=>{};
 function submitX(){saveX();const e={},ask=xs.mode==='ask',d=xs.phone.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
   if(!xs.name)e.name='Please enter your name.';
   if(!/^[6-9]\d{9}$/.test(d))e.phone='Enter a 10-digit Indian mobile number.';
@@ -1760,7 +1765,7 @@ document.addEventListener('click',e=>{
     else if(d.xback!==undefined){saveX();xs.err={};xs.step--;renderX()}
     else if(d.xex){xs.expert=d.xex;$('#xbody').querySelectorAll('[data-xex]').forEach(b=>{const on=b.dataset.xex===d.xex;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
     else if(d.xtime){xs.time=d.xtime;$('#xbody').querySelectorAll('.tchip').forEach(b=>b.classList.toggle('on',b===xt))}
-    else if(d.xsend!==undefined){xs.step=4;renderX()}
+    else if(d.xsend!==undefined){if(LIVE)sendX(xt);else{xs.step=4;renderX()}}
     else if(d.xmclose!==undefined)closeExpert();
     return}
   const tc=e.target.closest('[data-tcf],[data-tcapply],[data-tcask]');
@@ -1790,7 +1795,7 @@ document.addEventListener('click',e=>{
   else if(d.approve!==undefined){const x=PT[+d.approve];x.at=3;x.act=null;const tk=TASKS.find(k=>k.c==='SAF'&&k.s==='GSTR-3B');if(tk)tk.st='In progress';toast('Approved. Your accountant will file GSTR-3B once the tax is paid.');rer()}
   else if(d.query!==undefined){toast('Your question goes to '+STAFF.VI+' as a comment on this filing.')}
   else if(d.next){const k=TASKS.find(x=>x.id===+d.next);k.st=STAT[Math.min(STAT.indexOf(k.st)+1,STAT.length-1)];toast(k.s+' for '+cl(k.c).n+' moved to '+k.st);rer()}
-  else if(t.id==='gen'){const mo=genMonth%12,y=genMonth>11?2027:2026,nm=new Date(y,mo+1,1);let n=0;
+  else if(t.id==='gen'){const mo=genMonth%12,y=genY+Math.floor(genMonth/12),nm=new Date(y,mo+1,1);let n=0;
     ENG.forEach(([c,svcs,a])=>svcs.forEach(s=>{TASKS.push({id:TASKS.length+1,c,s,per:MON[mo]+' '+y,due:`${nm.getFullYear()}-${String(nm.getMonth()+1).padStart(2,'0')}-${String(RULE[s]).padStart(2,'0')}`,st:'Open',a,r:cl(c).m});n++}));
     toast(n+' tasks created for '+MONL[mo]+' '+y+' from active engagements');genMonth++;rer()}
   else if(d.ok){ST.find(s=>s.id===d.ok).m.ok=true;rer()}
@@ -1836,8 +1841,9 @@ document.addEventListener('submit',e=>{
     o.textContent='Thank you, '+n+'. In the live site this enquiry is saved to the leads list. Nothing was sent from this preview.';o.className='small';e.target.reset()}
   if(e.target.id==='addc'){if(!checkClient()){toast('Fix the highlighted fields first');return}
     const p=$('#c-p').value.trim().toUpperCase(),g=$('#c-g').value.trim().toUpperCase();
-    CL.push({c:'C'+(CL.length+1),n:$('#c-n').value.trim()||'New client',e:$('#c-e').value,pan:p,gst:g,st:g.slice(0,2),id:$('#c-i').value.trim().toUpperCase(),p:'AR',m:$('#c-m').value});toast('Client saved');rer()}
+    CL.push({c:'C'+(CL.length+1),n:$('#c-n').value.trim()||'New client',e:$('#c-e').value,pan:p,gst:g,st:g.slice(0,2),id:$('#c-i').value.trim().toUpperCase(),p:'AR',m:$('#c-m').value,email:$('#c-em').value.trim(),ph:$('#c-ph').value.trim(),addr:$('#c-ad').value.trim(),pos:g.slice(0,2)||$('#c-st').value});toast('Client saved');rer()}
 });
+/*LIVE*/
 autoMatch();
 route(true);applyView();
 }

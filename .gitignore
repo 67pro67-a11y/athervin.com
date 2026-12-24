@@ -4,3 +4,8 @@ test-results/
 .env
 .env.*
 .DS_Store
+
+__pycache__/
+*.pyc
+server/media/
+server/static_collected/

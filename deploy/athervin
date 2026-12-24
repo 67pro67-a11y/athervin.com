@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Runs a website command as the website's own user, for example:  athervin test_email you@example.com
+set -euo pipefail
+[ "$(id -u)" = 0 ] || { echo "Run this as root (or with sudo)."; exit 1; }
+set -a; . /etc/athervin.env; set +a
+cd /opt/athervin/server
+exec runuser -u athervin --preserve-environment -- env HOME=/var/lib/athervin PYTHONDONTWRITEBYTECODE=1 /opt/athervin-venv/bin/python manage.py "$@"
